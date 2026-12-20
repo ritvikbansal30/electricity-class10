@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electricity · Snap Kit Book · Class 10</title>
+<style>
+:root{
+  --ink:#22264a; --ink2:#4b5078; --paper:#fffdf7; --bg:#f5efe2;
+  --red:#ff5d50; --yel:#ffc53d; --blu:#3f7cff; --grn:#1fbf7a; --pur:#8e6cff; --pink:#ff8fc2; --sky:#7fd3ff; --org:#ff9a3c;
+  --r:22px;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:ui-rounded,"SF Pro Rounded","Nunito","Segoe UI Rounded",system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  background-image:radial-gradient(#ddd3bf 1.6px,transparent 1.8px);background-size:24px 24px;line-height:1.55;font-size:17px}
+button{font:inherit;color:inherit}
+.top{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:3px solid var(--ink);display:flex;align-items:center;gap:18px;padding:10px 28px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;cursor:pointer;white-space:nowrap}
+.logo .blk{display:flex;gap:3px}.logo .blk i{width:12px;height:22px;border:2.5px solid var(--ink);border-radius:4px;display:block}
+.chips{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.chip{border:2.5px solid var(--ink);background:#fff;border-radius:12px;padding:3px 10px;font-weight:700;font-size:14px;cursor:pointer;box-shadow:0 3px 0 var(--ink);position:relative}
+.chip.on{background:var(--yel)}
+.chip.done::after{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:var(--grn);border:2px solid var(--ink)}
+.prog{font-size:14px;color:var(--ink2);white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding:30px 28px 80px}
+.card{background:var(--paper);border:3px solid var(--ink);border-radius:var(--r);box-shadow:0 7px 0 var(--ink);padding:26px 30px;margin:0 0 30px}
+.btn{border:3px solid var(--ink);border-radius:14px;background:#fff;padding:9px 18px;font-weight:800;cursor:pointer;box-shadow:0 4px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.btn.y{background:var(--yel)}.btn.g{background:var(--grn);color:#fff}.btn.b{background:var(--blu);color:#fff}.btn.r{background:var(--red);color:#fff}.btn.p{background:var(--pur);color:#fff}
+.btn.sm{padding:5px 12px;font-size:15px;border-radius:11px;box-shadow:0 3px 0 var(--ink)}
+.btn.sel{background:var(--ink);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+h1{font-size:46px;line-height:1.08;margin:0 0 12px;letter-spacing:-.5px}
+h2{font-size:30px;margin:0 0 10px;letter-spacing:-.3px}
+h3{font-size:21px;margin:0 0 8px}
+p{margin:0 0 12px}
+.lead{font-size:19px;color:var(--ink2);max-width:640px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:15px;border:2.5px solid var(--ink);border-radius:999px;padding:2px 12px;background:#fff;margin-bottom:12px}
+.tag i{width:12px;height:12px;border-radius:50%;border:2px solid var(--ink);display:block}
+.hero{display:grid;grid-template-columns:1fr 1.15fr;gap:34px;align-items:center}
+.stage{border:3px solid var(--ink);border-radius:20px;overflow:hidden;position:relative;background:#e9f6ff}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.note{background:#fff7d9;border:2.5px dashed var(--ink);border-radius:16px;padding:12px 16px;font-size:16px}
+.eq{display:inline-block;font-weight:800;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:3px 12px;margin:2px 4px;box-shadow:0 3px 0 var(--ink);font-size:18px}
+.sec{display:flex;align-items:center;gap:12px;margin:0 0 14px}
+.sec .dot{width:34px;height:34px;border:3px solid var(--ink);border-radius:10px;display:grid;place-items:center;font-weight:900;font-size:16px}
+/* questions */
+.qs{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.q{background:#fff;border:2.5px solid var(--ink);border-radius:18px;padding:16px 18px;position:relative}
+.q .kind{font-size:13px;font-weight:800;color:var(--ink2);margin-bottom:4px}
+.q .qt{font-weight:700;margin-bottom:10px}
+.q .opts{display:grid;gap:7px}
+.q .opt{text-align:left;border:2.5px solid var(--ink);background:#fbfaf5;border-radius:12px;padding:6px 12px;cursor:pointer;font-size:15.5px}
+.q .opt:hover{background:#fff3c4}
+.q .opt.ok{background:#c9f3dc}.q .opt.no{background:#ffd8d3}
+.q .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.q input{font:inherit;width:120px;border:2.5px solid var(--ink);border-radius:12px;padding:5px 10px}
+.fb{margin-top:10px;font-size:15.5px;border-radius:12px;padding:8px 12px;display:none}
+.fb.ok{display:block;background:#dbf7e8;border:2px solid var(--grn)}
+.fb.no{display:block;background:#ffe7e3;border:2px solid var(--red)}
+.q.solved::after{content:"";position:absolute;top:12px;right:12px;width:18px;height:18px;border-radius:50%;background:var(--grn);border:2.5px solid var(--ink)}
+.chal{background:linear-gradient(135deg,#ffe58f,#ffc53d);}
+/* kit board */
+.board{position:relative;width:760px;height:440px;margin:0 auto;border:3px solid var(--ink);border-radius:22px;background:#2fb67a;
+  background-image:radial-gradient(#25965f 2.2px,transparent 2.4px);background-size:20px 20px;box-shadow:inset 0 0 0 8px #28a56c}
+.board svg.track{position:absolute;inset:0}
+.slot{position:absolute;width:124px;height:84px;transform:translate(-50%,-50%);border:3px dashed #ffffffcc;border-radius:16px;background:#45c48d;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.slot.v{width:84px;height:124px}
+.slot.hot{background:#ffffff66;border-color:#fff}
+.slot.full{border:none;background:transparent}
+.piece{position:relative;display:grid;place-items:center;cursor:pointer}
+.piece .x{position:absolute;top:-8px;right:-8px;width:24px;height:24px;border-radius:50%;background:#fff;border:2.5px solid var(--ink);font-weight:900;font-size:13px;display:none;place-items:center;line-height:1}
+.slot:hover .piece .x{display:grid}
+.vpad{position:absolute;width:42px;height:42px;transform:translate(-50%,-50%);border-radius:50%;border:3px dashed #fff;background:#ffffff30;color:#fff;font-weight:900;display:grid;place-items:center;font-size:12px;cursor:pointer}
+.vpad.full{border:3px solid var(--ink);background:var(--pur)}
+.tray{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
+.titem{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:6px 10px 4px;box-shadow:0 4px 0 var(--ink);cursor:grab;text-align:center;font-weight:800;font-size:13px;touch-action:none;user-select:none}
+.titem.picked{outline:4px solid var(--blu);outline-offset:3px}
+.ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%) rotate(-4deg) scale(1.05);opacity:.92}
+.tasks{display:grid;gap:8px}
+.task{display:flex;gap:10px;align-items:center;border:2.5px solid var(--ink);border-radius:14px;background:#fff;padding:7px 12px;font-weight:700;font-size:15.5px}
+.task b{width:22px;height:22px;border:2.5px solid var(--ink);border-radius:7px;flex:none}
+.task.ok b{background:var(--grn)}
+.task.ok{background:#e6fbef}
+.warn{background:var(--red);color:#fff;border:3px solid var(--ink);border-radius:14px;padding:6px 14px;font-weight:800;display:none;margin-top:10px}
+/* electron flow */
+.flow{stroke-dasharray:2 16;stroke-linecap:round;animation:run 1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-36}}
+.photo{display:grid;grid-template-columns:300px 1fr;gap:24px;align-items:center}
+.photo img{width:300px;height:250px;object-fit:cover;border:3px solid var(--ink);border-radius:18px;box-shadow:0 6px 0 var(--ink)}
+.credit{font-size:12.5px;color:var(--ink2)}
+/* tutorial */
+.tut{display:grid;grid-template-columns:1.1fr 1fr;gap:26px;align-items:start}
+.tut .pic{background:#fff;border:3px solid var(--ink);border-radius:18px;min-height:280px;display:grid;place-items:center;padding:10px}
+.tut .steps{display:flex;gap:6px;margin-bottom:12px}
+.tut .steps i{flex:1;height:8px;border-radius:8px;border:2px solid var(--ink);background:#fff}
+.tut .steps i.on{background:var(--blu)}
+.tut .txt{min-height:150px}
+/* tables */
+table.t{border-collapse:separate;border-spacing:0;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;background:#fff;font-size:15.5px;width:100%}
+table.t th,table.t td{padding:6px 10px;border-bottom:2px solid #e3dccb;text-align:center}
+table.t th{background:#fff3c4}
+.cards{display:flex;gap:10px;flex-wrap:wrap}
+.mcard{border:3px solid var(--ink);border-radius:14px;padding:6px 12px;font-weight:800;background:#fff;box-shadow:0 4px 0 var(--ink);cursor:grab;touch-action:none;user-select:none;font-size:15px}
+.clip{border:3px dashed var(--ink);border-radius:14px;min-height:52px;padding:6px 10px;display:grid;place-items:center;background:#ffffffa0;font-weight:700;color:var(--ink2);font-size:14px}
+.clip.hot{background:#fff3c4}
+.navb{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.match{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.mt{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:8px;text-align:center;font-weight:800;font-size:14px}
+.mt .drop{margin-top:6px;height:52px;border:2.5px dashed var(--ink2);border-radius:12px;display:grid;place-items:center}
+.mt.ok{background:#dff8ea}
+.mt.bad{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.symtray{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:16px}
+.sym{border:3px solid var(--ink);border-radius:12px;background:#fff9e6;padding:4px 8px;cursor:grab;box-shadow:0 3px 0 var(--ink);touch-action:none}
+.appl{border:3px solid var(--ink);border-radius:16px;background:#fff;padding:10px 12px;display:grid;gap:6px}
+.appl.on{background:#fff3c4}
+.hrs{display:flex;gap:4px;flex-wrap:wrap}
+.hrs button{border:2px solid var(--ink);border-radius:8px;background:#fff;font-size:13px;font-weight:800;padding:1px 7px;cursor:pointer}
+.hrs button.sel{background:var(--ink);color:#fff}
+.lcd{font-family:ui-monospace,Menlo,monospace;background:#1d2a22;color:#9dffb4;border:3px solid var(--ink);border-radius:12px;padding:8px 14px;font-size:22px;letter-spacing:1px}
+.cover{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;min-height:560px}
+.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:10px}
+.toc button{text-align:left;border:3px solid var(--ink);border-radius:16px;background:#fff;padding:12px 14px;cursor:pointer;box-shadow:0 4px 0 var(--ink);font-weight:800;position:relative}
+.toc button small{display:block;font-weight:600;color:var(--ink2);font-size:14px}
+.toc button .n{display:inline-grid;place-items:center;width:28px;height:28px;border:2.5px solid var(--ink);border-radius:8px;margin-right:8px;font-size:14px}
+.toc button.done::after{content:"";position:absolute;top:10px;right:10px;width:14px;height:14px;border-radius:50%;background:var(--grn);border:2px solid var(--ink)}
+.small{font-size:14.5px;color:var(--ink2)}
+.bulbs{display:flex;gap:0;justify-content:center}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo" onclick="go(0)"><span class="blk"><i style="background:var(--red)"></i><i style="background:var(--yel)"></i><i style="background:var(--blu)"></i></span>Electricity Snap Kit</div>
+  <nav class="chips" id="chips"></nav>
+  <div class="prog" id="prog"></div>
+</header>
+<main id="main"></main>
+<div id="selftest" style="display:none"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const store=(()=>{try{return JSON.parse(localStorage.getItem('c10e-kit'))||{}}catch(e){return {}}})();
+store.done=store.done||{}; store.seen=store.seen||{};
+const save=()=>{try{localStorage.setItem('c10e-kit',JSON.stringify(store))}catch(e){}};
+const fmt=(x,d=2)=>{if(!isFinite(x))return '—';const s=(+x).toFixed(d);return s.replace(/\.?0+$/,'')||'0'};
+
+/* ===================== circuit solver (nodal analysis) ===================== */
+// els: {k:'R',a,b,R} or {k:'V',p,n,E,r}. node 0 = ground.
+function solve(n,els){
+  const N=n-1,G=Array.from({length:N},()=>Array(N).fill(0)),J=Array(N).fill(0);
+  const add=(a,b,g)=>{if(a>0)G[a-1][a-1]+=g;if(b>0)G[b-1][b-1]+=g;if(a>0&&b>0){G[a-1][b-1]-=g;G[b-1][a-1]-=g}};
+  for(let i=1;i<n;i++)add(i,0,1e-9);
+  for(const e of els){
+    if(e.k==='R')add(e.a,e.b,1/e.R);
+    else{const g=1/e.r;add(e.n,e.p,g);if(e.p>0)J[e.p-1]+=e.E*g;if(e.n>0)J[e.n-1]-=e.E*g}
+  }
+  // gauss
+  const A=G.map((r,i)=>[...r,J[i]]);
+  for(let c=0;c<N;c++){let m=c;for(let r=c+1;r<N;r++)if(Math.abs(A[r][c])>Math.abs(A[m][c]))m=r;[A[c],A[m]]=[A[m],A[c]];
+    for(let r=0;r<N;r++){if(r===c)continue;const f=A[r][c]/A[c][c];for(let k=c;k<=N;k++)A[r][k]-=f*A[c][k]}}
+  const v=[0,...A.map((r,i)=>r[N]/r[i])];
+  const I=els.map(e=>e.k==='R'?(v[e.a]-v[e.b])/e.R:(e.E-(v[e.p]-v[e.n]))/e.r);
+  return {v,I};
+}
+
+/* ===================== drag & tap helper ===================== */
+let picked=null;
+function dragify(el,payload,onDrop){
+  el.addEventListener('pointerdown',e=>{
+    if(e.button>0)return; e.preventDefault();
+    const sx=e.clientX,sy=e.clientY;let ghost=null;
+    const mv=ev=>{
+      if(!ghost&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>6){ghost=el.cloneNode(true);ghost.classList.add('ghost');document.body.appendChild(ghost)}
+      if(ghost){ghost.style.left=ev.clientX+'px';ghost.style.top=ev.clientY+'px';
+        $$('.hot').forEach(x=>x.classList.remove('hot'));ghost.style.display='none';
+        const t=document.elementFromPoint(ev.clientX,ev.clientY);ghost.style.display='';const d=t&&t.closest('[data-drop]');if(d)d.classList.add('hot')}
+    };
+    const up=ev=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);
+      $$('.hot').forEach(x=>x.classList.remove('hot'));
+      if(ghost){ghost.remove();const t=document.elementFromPoint(ev.clientX,ev.clientY);const d=t&&t.closest('[data-drop]');if(d)onDrop(d,payload)}
+      else{const was=el.classList.contains('picked');$$('.picked').forEach(x=>x.classList.remove('picked'));picked=null;
+        if(!was){picked={payload,onDrop};el.classList.add('picked')}}
+    };
+    addEventListener('pointermove',mv);addEventListener('pointerup',up);
+  });
+}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-drop]');if(d&&picked&&!e.target.closest('.x')){const p=picked;picked=null;$$('.picked').forEach(x=>x.classList.remove('picked'));p.onDrop(d,p.payload)}});
+
+/* ===================== toy pieces & symbols ===================== */
+function toy(t,o={}){
+  const s='stroke="#22264a" stroke-width="3" stroke-linejoin="round"';
+  switch(t){
+    case 'cell':return `<svg width="96" height="56" viewBox="0 0 96 56"><rect x="8" y="10" width="70" height="36" rx="9" fill="#ffc53d" ${s}/><rect x="8" y="10" width="26" height="36" rx="9" fill="#22264a"/><rect x="78" y="20" width="9" height="16" rx="3" fill="#cfd3e6" ${s}/><text x="56" y="34" font-size="15" font-weight="900" text-anchor="middle" fill="#22264a">1.5V</text><text x="84" y="14" font-size="13" font-weight="900" fill="#fff" stroke="#22264a" stroke-width=".6">+</text></svg>`;
+    case 'bulb':{const g=o.glow||0;return `<svg width="96" height="64" viewBox="0 0 96 64"><circle cx="48" cy="28" r="${18+g*10}" fill="#ffe46b" opacity="${Math.min(.75,g*.6)}"/><circle cx="48" cy="26" r="17" fill="${g>.05?'#fff6b0':'#eef4ff'}" ${s}/><path d="M41 30 q3.5-9 7 0 q3.5-9 7 0" fill="none" stroke="${g>.05?'#ff7a00':'#7a7f9c'}" stroke-width="2.5"/><rect x="40" y="42" width="16" height="12" rx="3" fill="#b7bcd6" ${s}/><path d="M10 48 H40 M56 48 H86" ${s} stroke-linecap="round"/></svg>`}
+    case 'switch':return `<svg width="96" height="56" viewBox="0 0 96 56"><rect x="10" y="30" width="76" height="16" rx="6" fill="#ff8fc2" ${s}/><circle cx="26" cy="30" r="6" fill="#fff" ${s}/><circle cx="70" cy="30" r="6" fill="#fff" ${s}/><path d="M26 30 L${o.on?'70 28':'62 8'}" stroke="#22264a" stroke-width="7" stroke-linecap="round"/><path d="M26 30 L${o.on?'70 28':'62 8'}" stroke="#3f7cff" stroke-width="3.5" stroke-linecap="round"/><text x="48" y="54" font-size="11" font-weight="900" text-anchor="middle" fill="#22264a">${o.on?'ON':'OFF'}</text></svg>`;
+    case 'resistor':return `<svg width="96" height="56" viewBox="0 0 96 56"><path d="M4 28 H22 M74 28 H92" ${s}/><rect x="22" y="16" width="52" height="24" rx="11" fill="#f3d9a8" ${s}/><rect x="32" y="16" width="5" height="24" fill="#8b4a1c"/><rect x="42" y="16" width="5" height="24" fill="#22264a"/><rect x="52" y="16" width="5" height="24" fill="#ff5d50"/><rect x="62" y="16" width="4" height="24" fill="#d4a017"/><rect x="22" y="16" width="52" height="24" rx="11" fill="none" ${s}/><text x="48" y="53" font-size="11" font-weight="900" text-anchor="middle" fill="#22264a">5 Ω</text></svg>`;
+    case 'ammeter':case 'voltmeter':{const A=t==='ammeter';const val=o.val;const frac=Math.max(0,Math.min(1,(val||0)/(A?1:3)));const ang=-60+120*frac;
+      return `<svg width="96" height="66" viewBox="0 0 96 66"><rect x="14" y="4" width="68" height="58" rx="14" fill="${A?'#7fd3ff':'#c6b6ff'}" ${s}/><path d="M28 40 A20 20 0 0 1 68 40" fill="#fff" ${s}/><line x1="48" y1="40" x2="${48+18*Math.sin(ang*Math.PI/180)}" y2="${40-18*Math.cos(ang*Math.PI/180)}" stroke="#ff5d50" stroke-width="3" stroke-linecap="round"/><text x="48" y="57" font-size="12" font-weight="900" text-anchor="middle" fill="#22264a">${val==null?(A?'A':'V'):fmt(val,2)+(A?' A':' V')}</text></svg>`}
+    case 'wire':return `<svg width="96" height="56" viewBox="0 0 96 56"><path d="M6 28 C26 4 40 52 58 28 S82 14 90 28" fill="none" stroke="#22264a" stroke-width="9" stroke-linecap="round"/><path d="M6 28 C26 4 40 52 58 28 S82 14 90 28" fill="none" stroke="#ff9a3c" stroke-width="5" stroke-linecap="round"/></svg>`;
+  }
+}
+function sym(t,w=88){
+  const s='stroke="#22264a" stroke-width="3" fill="none" stroke-linecap="round"';
+  const L={
+    cell:`<path d="M2 20 H36 M50 20 H78" ${s}/><path d="M36 6 V34" ${s}/><path d="M50 12 V28" stroke="#22264a" stroke-width="6"/>`,
+    battery:`<path d="M2 20 H22 M56 20 H78" ${s}/><path d="M22 6 V34 M40 6 V34" ${s}/><path d="M32 12 V28 M50 12 V28" stroke="#22264a" stroke-width="6"/><path d="M33 20 h6" stroke="#22264a" stroke-width="2" stroke-dasharray="2 2"/>`,
+    keyopen:`<path d="M2 20 H24 M56 20 H78" ${s}/><circle cx="28" cy="20" r="4" ${s}/><circle cx="52" cy="20" r="4" ${s}/><path d="M33 13 Q40 5 47 13" ${s}/>`,
+    keyclosed:`<path d="M2 20 H24 M56 20 H78" ${s}/><circle cx="28" cy="20" r="4" ${s}/><circle cx="52" cy="20" r="4" ${s}/><path d="M33 13 Q40 5 47 13" ${s}/><circle cx="40" cy="20" r="3" fill="#22264a"/>`,
+    wire:`<path d="M2 20 H78" ${s}/>`,
+    bulb:`<path d="M2 20 H26 M54 20 H78" ${s}/><circle cx="40" cy="20" r="14" ${s}/><path d="M30 10 L50 30 M50 10 L30 30" ${s}/>`,
+    resistor:`<path d="M2 20 H16 L21 10 L29 30 L37 10 L45 30 L53 10 L61 30 L64 20 H78" ${s}/>`,
+    rheostat:`<path d="M2 20 H16 L21 10 L29 30 L37 10 L45 30 L53 10 L61 30 L64 20 H78" ${s}/><path d="M18 36 L60 4 M52 4 H60 V12" ${s}/>`,
+    ammeter:`<path d="M2 20 H26 M54 20 H78" ${s}/><circle cx="40" cy="20" r="14" ${s}/><text x="40" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#22264a">A</text>`,
+    voltmeter:`<path d="M2 20 H26 M54 20 H78" ${s}/><circle cx="40" cy="20" r="14" ${s}/><text x="40" y="26" text-anchor="middle" font-size="16" font-weight="900" fill="#22264a">V</text>`,
+    switch:`<path d="M2 20 H24 M56 20 H78" ${s}/><circle cx="28" cy="20" r="4" ${s}/><circle cx="52" cy="20" r="4" ${s}/><path d="M32 18 L50 6" ${s}/>`,
+    switchon:`<path d="M2 20 H24 M56 20 H78" ${s}/><circle cx="28" cy="20" r="4" ${s}/><circle cx="52" cy="20" r="4" ${s}/><path d="M32 20 H48" ${s}/>`
+  };
+  return `<svg width="${w}" height="${w/2}" viewBox="0 0 80 40">${L[t]}</svg>`;
+}
+
+/* ===================== questions ===================== */
+const AR=['Both A and R are true, and R explains A','Both A and R are true, but R does not explain A','A is true but R is false','A is false but R is true'];
+const PI=Math.PI;
+const Q={
+ s1:[
+  {id:'s1q1',k:'quick',t:'num',q:'NCERT, Example 12.1: a bulb filament draws a current of 0.5 A for 10 minutes. How much charge flows through it?',a:0.5*10*60,u:'C',why:'Q = I × t = 0.5 A × 600 s = 300 C. Do not forget to turn 10 minutes into 600 seconds.'},
+  {id:'s1q2',k:'quick',t:'mcq',q:'When you open up the torch wire, what is actually moving inside the metal?',o:['Protons','Free electrons','Copper atoms','Light'],a:1,why:'Metals have electrons that are loosely held. These free electrons drift through the wire. The atoms stay where they are.'},
+  {id:'s1q3',k:'board',t:'mcq',q:'One ampere is the same as',o:['1 coulomb per second','1 joule per coulomb','1 volt per ampere','1 coulomb per volt'],a:0,why:'I = Q/t, so 1 A = 1 C ÷ 1 s.'},
+  {id:'s1q4',k:'board',t:'ar',q:'Assertion (A): The direction of electric current is opposite to the direction in which electrons flow. Reason (R): Current was first defined as the direction in which positive charge flows.',a:0,why:'Electrons carry negative charge. The rule for current direction was fixed before electrons were known, using positive charge. So R explains A.'},
+  {id:'s1q5',k:'board',t:'num',q:'A current of 2 A flows through a wire for 5 minutes. Find the charge that passes.',a:2*5*60,u:'C',why:'Q = I t = 2 × 300 = 600 C.'},
+  {id:'s1q6',k:'challenge',t:'mcq',q:'Torch puzzle: the cells are fresh, the bulb is fine, yet the torch stays dark when you slide the button. Most likely problem?',o:['The switch is not closing the loop','The cells have too much charge','The bulb glass is too clean','The torch body is too shiny'],a:0,why:'Charge only flows round a closed loop. A switch that does not touch both contacts leaves a gap, so no current flows.'}
+ ],
+ s2:[
+  {id:'s2q1',k:'quick',t:'num',q:'NCERT, Example 12.2: how much work is done in moving a charge of 2 C across two points with a potential difference of 12 V?',a:2*12,u:'J',why:'W = V × Q = 12 V × 2 C = 24 J.'},
+  {id:'s2q2',k:'quick',t:'mcq',q:'In the water-pipe model, which part plays the role of the cell?',o:['The pump','The pipe','The water','The tap'],a:0,why:'The pump keeps a pressure difference so water keeps moving. A cell keeps a potential difference so charge keeps moving.'},
+  {id:'s2q3',k:'board',t:'mcq',q:'1 volt is equal to',o:['1 joule per coulomb','1 coulomb per second','1 joule per second','1 coulomb per joule'],a:0,why:'V = W/Q, so 1 V = 1 J/1 C.'},
+  {id:'s2q4',k:'board',t:'ar',q:'Assertion (A): No current flows in a copper wire whose two ends are at the same electric potential. Reason (R): Charges flow only when there is a potential difference between two points.',a:0,why:'Same idea as water in a level pipe: no pressure difference, no flow. R is exactly the reason for A.'},
+  {id:'s2q5',k:'board',t:'num',q:'10 J of work is done to move 5 C of charge between two points. What is the potential difference?',a:10/5,u:'V',why:'V = W/Q = 10/5 = 2 V.'},
+  {id:'s2q6',k:'challenge',t:'num',q:'Toy car challenge: its 9 V battery pushes 3 C of charge around the motor circuit. How much work does the battery do?',a:9*3,u:'J',why:'W = V Q = 9 × 3 = 27 J.'}
+ ],
+ s3:[
+  {id:'s3q1',k:'board',t:'mcq',q:'An ammeter is connected ____ and a voltmeter is connected ____.',o:['in series; in parallel','in parallel; in series','both in series','both in parallel'],a:0,why:'The ammeter must have the same current go through it, so it sits in the loop. The voltmeter compares two points, so it is clipped across them.'},
+  {id:'s3q2',k:'board',t:'mcq',q:'Which part changes the current in a circuit without changing the cell?',o:['Rheostat','Voltmeter','Plug key','Ammeter'],a:0,why:'A rheostat is a variable resistance. Sliding it changes the resistance and so the current.'},
+  {id:'s3q3',k:'board',t:'ar',q:'Assertion (A): Two cells joined + to − give a larger potential difference than one cell. Reason (R): Potential differences of cells joined in series add up.',a:0,why:'Two 1.5 V cells in series give 3 V. R explains A.'}
+ ],
+ s4:[
+  {id:'s4q1',k:'board',t:'mcq',q:'A cell, a bulb and an ammeter are in one loop. You move the ammeter to the other side of the bulb. The reading',o:['stays the same','doubles','becomes zero','halves'],a:0,why:'In a single loop the same current flows everywhere. Try it on the board.'},
+  {id:'s4q2',k:'board',t:'num',q:'Our kit bulb has a resistance of 3 Ω and has 1.5 V across it. What current flows through it?',a:1.5/3,u:'A',why:'I = V/R = 1.5/3 = 0.5 A.'},
+  {id:'s4q3',k:'board',t:'ar',q:'Assertion (A): The bulb does not glow when the switch is open. Reason (R): An open switch breaks the closed path, so charge cannot flow round.',a:0,why:'No closed loop, no current. R explains A.'}
+ ],
+ s5:[
+  {id:'s5q1',k:'quick',t:'num',q:'NCERT, Example 12.3 (a): how much current does a bulb draw from a 220 V supply if its filament resistance is 1200 Ω?',a:220/1200,tol:0.005,u:'A',why:'I = V/R = 220/1200 ≈ 0.18 A.'},
+  {id:'s5q2',k:'quick',t:'num',q:'NCERT, Example 12.3 (b): a heater coil has a resistance of 100 Ω. What current does it draw from 220 V?',a:220/100,u:'A',why:'I = 220/100 = 2.2 A.'},
+  {id:'s5q3',k:'board',t:'mcq',q:'The V–I graph of a nichrome wire kept at the same temperature is',o:['a straight line through the origin','a curve that bends downward','a horizontal line','a vertical line'],a:0,why:'V = IR with R fixed: double V, double I. That is a straight line from (0,0).'},
+  {id:'s5q4',k:'board',t:'num',q:'NCERT, Example 12.4: a heater draws 4 A when the potential difference across it is 60 V. What current will it draw at 120 V?',a:120/(60/4),u:'A',why:'R = 60/4 = 15 Ω. At 120 V, I = 120/15 = 8 A.'},
+  {id:'s5q5',k:'board',t:'ar',q:'Assertion (A): For a resistor at constant temperature, doubling the potential difference doubles the current. Reason (R): By Ohm’s law, V is directly proportional to I.',a:0,why:'V = IR with fixed R means V ∝ I. R explains A.'}
+ ],
+ s6:[
+  {id:'s6q1',k:'quick',t:'mcq',q:'NCERT: will current flow more easily through a thick wire or a thin wire of the same material, joined to the same cell?',o:['Thick wire','Thin wire','Same in both','No current in either'],a:0,why:'R = ρl/A. A thick wire has larger A, so smaller R and more current.'},
+  {id:'s6q2',k:'quick',t:'mcq',q:'NCERT Exercise 1: a wire of resistance R is cut into five equal parts, which are joined in parallel. If the result is R′, then R/R′ is',o:['1/25','1/5','5','25'],a:3,why:'Each piece is R/5. Five of them in parallel give (R/5)/5 = R/25. So R/R′ = 25.'},
+  {id:'s6q3',k:'board',t:'mcq',q:'The resistivity of a wire depends on',o:['its material (and temperature)','its length','its thickness','its shape'],a:0,why:'Resistance depends on length and area, but resistivity ρ is a property of the material itself.'},
+  {id:'s6q4',k:'board',t:'ar',q:'Assertion (A): Alloys such as nichrome are used in heater coils. Reason (R): Alloys have higher resistivity than pure metals and do not oxidise (burn) easily at high temperatures.',a:0,why:'Both are NCERT statements, and R is why alloys suit heaters.'},
+  {id:'s6q5',k:'board',t:'num',q:'NCERT, Example 12.5: a 1 m metal wire has a resistance of 26 Ω and a diameter of 0.3 mm. Find its resistivity. Type the number that goes before ×10⁻⁶ Ω m.',a:26*PI*Math.pow(0.15e-3,2)/1*1e6,tol:0.03,u:'× 10⁻⁶ Ω m',why:'A = π(0.15 × 10⁻³ m)² ≈ 7.07 × 10⁻⁸ m². ρ = RA/l = 26 × 7.07 × 10⁻⁸ ≈ 1.84 × 10⁻⁶ Ω m.'}
+ ],
+ s7:[
+  {id:'s7q1',k:'quick',t:'num',q:'NCERT, Example 12.9 style: 5 Ω, 10 Ω and 30 Ω are joined in parallel to a 12 V battery. What total current comes from the battery?',a:12/5+12/10+12/30,u:'A',why:'Currents: 12/5 = 2.4 A, 12/10 = 1.2 A, 12/30 = 0.4 A. Total = 4 A.'},
+  {id:'s7q2',k:'quick',t:'mcq',q:'NCERT Exercise: how can 2 Ω, 3 Ω and 6 Ω be joined to give 4 Ω?',o:['2 Ω in series with (3 Ω and 6 Ω in parallel)','All three in series','All three in parallel','3 Ω in series with (2 Ω and 6 Ω in parallel)'],a:0,why:'3 ∥ 6 = 18/9 = 2 Ω, then 2 + 2 = 4 Ω.'},
+  {id:'s7q3',k:'board',t:'mcq',q:'Appliances at home are joined in parallel because',o:['each gets the full 220 V and can be switched on its own','it uses less wire','they all switch off together','the same current flows through each'],a:0,why:'In parallel each branch has the full supply voltage, and one switch does not affect the others.'},
+  {id:'s7q4',k:'board',t:'ar',q:'Assertion (A): In a series circuit, the same current flows through every resistor. Reason (R): A series circuit gives the charge only one path.',a:0,why:'With one path, charge has nowhere else to go. R explains A.'},
+  {id:'s7q5',k:'board',t:'num',q:'NCERT Exercise: a lamp (100 Ω), a toaster (50 Ω) and a water filter (500 Ω) are in parallel on 220 V. What is the resistance of one iron that draws as much current as all three together?',a:1/(1/100+1/50+1/500),tol:0.3,u:'Ω',why:'1/R = 1/100 + 1/50 + 1/500 = 16/500, so R = 31.25 Ω.'},
+  {id:'s7q6',k:'board',t:'num',q:'And how much current flows through that iron on 220 V?',a:220/(1/(1/100+1/50+1/500)),tol:0.05,u:'A',why:'I = 220/31.25 ≈ 7.04 A.'}
+ ],
+ s8:[
+  {id:'s8q1',k:'quick',t:'num',q:'NCERT Exercise: 100 J of heat is produced each second in a 4 Ω resistance. Find the potential difference across it.',a:Math.sqrt(100*4),u:'V',why:'Heat per second = V²/R, so V² = 100 × 4 = 400 and V = 20 V.'},
+  {id:'s8q2',k:'quick',t:'num',q:'NCERT Exercise: find the heat produced when 96000 C of charge is moved in one hour through a potential difference of 50 V. Type the number before ×10⁶ J.',a:96000*50/1e6,tol:0.02,u:'× 10⁶ J',why:'H = V Q = 50 × 96000 = 4 800 000 J = 4.8 × 10⁶ J.'},
+  {id:'s8q3',k:'board',t:'mcq',q:'The wire in a fuse should have',o:['a low melting point','a very high melting point','almost no resistance','a very thick body'],a:0,why:'It must melt quickly when too much current makes it hot.'},
+  {id:'s8q4',k:'board',t:'ar',q:'Assertion (A): Tungsten is used for bulb filaments. Reason (R): Tungsten has a very high melting point (3380 °C), so it can glow white-hot without melting.',a:0,why:'R explains A. Bulbs are also filled with nitrogen or argon to make the filament last longer.'},
+  {id:'s8q5',k:'board',t:'num',q:'A current of 2 A flows through a 5 Ω resistor for 30 s. How much heat is produced?',a:2*2*5*30,u:'J',why:'H = I²Rt = 4 × 5 × 30 = 600 J.'}
+ ],
+ s9:[
+  {id:'s9q1',k:'quick',t:'num',q:'NCERT, Example 12.13: a bulb on 220 V draws 0.50 A. What is its power?',a:220*0.5,u:'W',why:'P = V I = 220 × 0.5 = 110 W.'},
+  {id:'s9q2',k:'quick',t:'mcq',q:'NCERT Exercise: which uses more energy, a 250 W TV for 1 hour or a 1200 W toaster for 10 minutes?',o:['The TV','The toaster','Both use the same'],a:0,why:'TV: 250 × 1 = 250 Wh. Toaster: 1200 × (1/6) = 200 Wh. The TV uses more.'},
+  {id:'s9q3',k:'board',t:'mcq',q:'1 kWh is equal to',o:['3.6 × 10⁶ J','3.6 × 10³ J','1000 J','3600 J'],a:0,why:'1000 W × 3600 s = 3 600 000 J.'},
+  {id:'s9q4',k:'board',t:'ar',q:'Assertion (A): A 100 W and a 60 W bulb are joined in parallel to 220 V; the 100 W bulb glows brighter. Reason (R): In parallel both get 220 V, and the 100 W bulb has the smaller resistance, so more power goes to it.',a:0,why:'P = V²/R with the same V: smaller R means larger P. R explains A.'},
+  {id:'s9q5',k:'board',t:'num',q:'NCERT, Example 12.14: a 400 W fridge runs 8 hours a day. What is the cost for 30 days at ₹3.00 per kWh?',a:0.4*8*30*3,u:'₹',why:'Energy = 0.4 kW × 8 h × 30 = 96 kWh. Cost = 96 × 3 = ₹288.'}
+ ]
+};
+const ALLQ=Object.values(Q).flat();
+function checkQ(q,val){
+  if(q.t==='mcq'||q.t==='ar')return +val===q.a;
+  const x=parseFloat(String(val).replace(/[^0-9.eE+-]/g,''));if(!isFinite(x))return false;
+  const tol=q.tol!=null?q.tol:Math.max(0.02*Math.abs(q.a),1e-9);return Math.abs(x-q.a)<=tol;
+}
+function qHTML(q){
+  const kind={quick:'Quick check',board:q.t==='ar'?'Board practice · assertion–reason':q.t==='num'?'Board practice · short answer':'Board practice · MCQ',challenge:'Kit challenge'}[q.k];
+  const opts=q.t==='ar'?AR:q.o;
+  const body=opts?`<div class="opts">${opts.map((o,i)=>`<button class="opt" data-i="${i}">${String.fromCharCode(97+i)}) ${o}</button>`).join('')}</div>`
+   :`<div class="row"><input placeholder="your answer" aria-label="answer"> <b>${q.u||''}</b> <button class="btn sm y chk">Check</button></div>`;
+  return `<div class="q ${store.done[q.id]?'solved':''}" data-q="${q.id}"><div class="kind">${kind}</div><div class="qt">${q.q}</div>${body}<div class="fb"></div></div>`;
+}
+function wireQs(root){
+  $$('.q',root).forEach(el=>{
+    const q=ALLQ.find(x=>x.id===el.dataset.q),fb=$('.fb',el);
+    const res=(ok,btn)=>{fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?'<b>Yes!</b> '+q.why:'<b>Not yet.</b> Have another go. Hint: '+hint(q);
+      if(ok){store.done[q.id]=1;el.classList.add('solved');save();updProg()}};
+    $$('.opt',el).forEach(b=>b.onclick=()=>{const ok=checkQ(q,b.dataset.i);b.classList.add(ok?'ok':'no');res(ok)});
+    const c=$('.chk',el);if(c){const inp=$('input',el);c.onclick=()=>res(checkQ(q,inp.value));inp.onkeydown=e=>{if(e.key==='Enter')c.click()}}
+  });
+}
+function hint(q){
+  if(q.t==='ar')return 'first decide if A and R are each true, then ask: does R give the reason for A?';
+  if(q.t==='num')return 'write the formula first, put in the numbers with SI units (seconds, metres, kW for bills).';
+  return 'think about what you saw on the board above.';
+}
+const qsBlock=(sid,kind,title,col)=>{const L=Q[sid].filter(q=>q.k===kind);if(!L.length)return '';
+  return `<div class="card ${kind==='challenge'?'chal':''}"><div class="sec"><div class="dot" style="background:${col}">${kind==='board'?'B':kind==='quick'?'Q':'C'}</div><h2>${title}</h2></div><div class="qs">${L.map(qHTML).join('')}</div></div>`};
+
+/* ===================== tutorials ===================== */
+const TUT={};
+function tutHTML(id){const T=TUT[id];return `<div class="card" data-tut="${id}"><div class="sec"><div class="dot" style="background:var(--sky)">?</div><h2>${T.title}</h2></div>
+<div class="tut"><div><div class="steps">${T.steps.map(()=>'<i></i>').join('')}<i></i></div><div class="txt"></div>
+<div class="row" style="display:flex;gap:10px;margin-top:10px"><button class="btn sm tb">Back</button><button class="btn sm y tn">Next step</button></div></div><div class="pic"></div></div></div>`}
+function wireTut(root){
+  $$('[data-tut]',root).forEach(el=>{const T=TUT[el.dataset.tut];let i=0;
+    const show=()=>{$$('.steps i',el).forEach((d,k)=>d.classList.toggle('on',k<=i));
+      const last=i===T.steps.length;
+      if(!last){$('.txt',el).innerHTML=`<p class="small">Step ${i+1} of ${T.steps.length}</p>`+T.steps[i].t;$('.pic',el).innerHTML=T.steps[i].pic}
+      else{$('.txt',el).innerHTML=`<p class="small">Now you try</p>`+T.try.q+(T.try.o?`<div class="opts" style="display:grid;gap:7px">${T.try.o.map((o,k)=>`<button class="btn sm ty" data-i="${k}" style="text-align:left">${o}</button>`).join('')}</div>`
+        :`<div style="display:flex;gap:8px;align-items:center"><input class="tyi" style="font:inherit;width:110px;border:2.5px solid #22264a;border-radius:12px;padding:5px 10px"> <b>${T.try.u}</b> <button class="btn sm y tyc">Check</button></div>`)+'<div class="fb"></div>';
+        $('.pic',el).innerHTML=T.try.pic;
+        const fb=$('.fb',el),r=ok=>{fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?'<b>Yes!</b> '+T.try.why:'<b>Not yet.</b> Go back through the steps and follow the same moves.';if(ok){store.done['tut-'+el.dataset.tut]=1;save()}};
+        $$('.ty',el).forEach(b=>b.onclick=()=>r(T.check(b.dataset.i)));const c=$('.tyc',el);if(c)c.onclick=()=>r(T.check($('.tyi',el).value));}
+      $('.tb',el).disabled=i===0;$('.tn',el).disabled=last;$('.tn',el).textContent=i===T.steps.length-1?'Now you try':'Next step';};
+    $('.tb',el).onclick=()=>{if(i>0){i--;show()}};$('.tn',el).onclick=()=>{if(i<T.steps.length){i++;show()}};show();});
+}
+// --- network drawings
+const R=(x,y,lab,col='#f3d9a8',vert=false)=>vert?`<g><rect x="${x-14}" y="${y-30}" width="28" height="60" rx="10" fill="${col}" stroke="#22264a" stroke-width="3"/><text x="${x+22}" y="${y+6}" font-weight="900" font-size="17" fill="#22264a">${lab}</text></g>`
+  :`<g><rect x="${x-30}" y="${y-14}" width="60" height="28" rx="10" fill="${col}" stroke="#22264a" stroke-width="3"/><text x="${x}" y="${y-22}" text-anchor="middle" font-weight="900" font-size="17" fill="#22264a">${lab}</text></g>`;
+function net(stage,a='2 Ω',b='3 Ω',c='6 Ω'){
+  const W='stroke="#22264a" stroke-width="4" fill="none" stroke-linejoin="round"';
+  let s=`<svg viewBox="0 0 440 260" width="420"><path d="M40 130 H120 M180 130 H230" ${W}/>`;
+  if(stage<2) s+=`<path d="M230 130 V70 H290 M350 70 H400 V130 M230 130 V190 H290 M350 190 H400 V130 M400 130 H420" ${W}/>`+R(320,70,b,stage==1?'#c9f3dc':'#f3d9a8')+R(320,190,c,stage==1?'#c9f3dc':'#f3d9a8');
+  else if(stage<4) s+=`<path d="M230 130 H290 M350 130 H420" ${W}/>`+R(320,130,stage==2?'2 Ω':'2 Ω','#7fd3ff');
+  s+=stage<4?R(150,130,a,stage==3?'#ffc53d':'#f3d9a8'):'';
+  if(stage>=4) s=`<svg viewBox="0 0 440 260" width="420"><path d="M40 130 H190 M250 130 H420" ${W}/>`+R(220,130,'4 Ω','#ffc53d');
+  s+=`<circle cx="40" cy="130" r="7" fill="#fff" stroke="#22264a" stroke-width="3"/><circle cx="420" cy="130" r="7" fill="#fff" stroke="#22264a" stroke-width="3"/>`;
+  if(stage===5) s+=`<text x="220" y="230" text-anchor="middle" font-size="20" font-weight="900" fill="#ff5d50">12 V across it → 3 A</text>`;
+  return s+'</svg>';
+}
+TUT.eq={title:'How it works: one resistor that does the job of three',
+ steps:[
+  {t:'<p>Here is a small network: a <b>2 Ω</b> resistor, then a pair of <b>3 Ω</b> and <b>6 Ω</b> side by side. We want one single resistor that behaves the same.</p>',pic:net(0)},
+  {t:'<p>Spot the side-by-side pair. The 3 Ω and 6 Ω start at the same point and end at the same point. That makes them <b>parallel</b>.</p>',pic:net(1)},
+  {t:'<p>Combine the parallel pair: <span class="eq">1/R = 1/3 + 1/6 = 1/2</span> so the pair acts like <b>2 Ω</b>. Parallel always gives less than the smallest one.</p>',pic:net(2)},
+  {t:'<p>Now 2 Ω and 2 Ω sit one after another: <b>series</b>. Add them: <span class="eq">2 + 2 = 4 Ω</span></p>',pic:net(3)},
+  {t:'<p>The whole network is now one <b>4 Ω</b> resistor.</p>',pic:net(4)},
+  {t:'<p>Use it: put 12 V across the network. <span class="eq">I = V/R = 12/4 = 3 A</span> leaves the battery.</p>',pic:net(5)}],
+ try:{q:'<p>A <b>4 Ω</b> resistor is in series with a parallel pair of <b>6 Ω</b> and <b>12 Ω</b>. Find the equivalent resistance.</p>',u:'Ω',pic:net(1,'4 Ω','6 Ω','12 Ω'),why:'6 ∥ 12 = 72/18 = 4 Ω. Then 4 + 4 = 8 Ω.'},
+ ans:8,check(v){return Math.abs(parseFloat(v)-8)<0.05}};
+function housePic(k){
+  const on=(i)=>k>=i;const W='stroke="#22264a" stroke-width="4" fill="none"';
+  let s=`<svg viewBox="0 0 440 260" width="420"><rect x="20" y="40" width="44" height="180" rx="10" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><text x="42" y="135" text-anchor="middle" font-weight="900" font-size="14" fill="#22264a" transform="rotate(-90 42 135)">220 V mains</text>
+  <path d="M64 60 H410 M64 200 H410" ${W}/><text x="380" y="52" font-size="13" font-weight="800" fill="#ff5d50">live</text><text x="380" y="222" font-size="13" font-weight="800" fill="#3f7cff">neutral</text>`;
+  const ap=[['Bulb',130,'#fff6b0'],['Fan',230,'#7fd3ff'],['TV',330,'#c6b6ff']];
+  ap.forEach(([n,x,c],i)=>{const off=k===3&&i===2;s+=`<path d="M${x} 60 V95 M${x} 165 V200" ${W}/><rect x="${x-36}" y="95" width="72" height="70" rx="14" fill="${off?'#e6e6ee':c}" stroke="#22264a" stroke-width="3"/><text x="${x}" y="125" text-anchor="middle" font-weight="900" font-size="15" fill="#22264a">${n}</text><text x="${x}" y="148" text-anchor="middle" font-size="13" font-weight="800" fill="#22264a">${off?'switched off':on(1)?'220 V':''}</text>`});
+  if(k===2)s+=`<text x="230" y="250" text-anchor="middle" font-size="16" font-weight="900" fill="#ff5d50">total current = sum of branch currents</text>`;
+  return s+'</svg>';
+}
+TUT.par={title:'How it works: why your home is wired in parallel',
+ steps:[
+  {t:'<p>Two long wires run through the house from the mains: the <b>live</b> wire and the <b>neutral</b> wire. In India the potential difference between them is 220 V.</p>',pic:housePic(0)},
+  {t:'<p>Every appliance is joined <b>between</b> the live and neutral wires, each in its own branch. So every appliance gets the full <b>220 V</b>.</p>',pic:housePic(1)},
+  {t:'<p>Each branch draws its own current (I = P/V). The mains supplies the total, which is the sum of all branch currents.</p>',pic:housePic(2)},
+  {t:'<p>Switch the TV off: only its branch breaks. The bulb and fan still have a complete path. In series, one switch would turn the whole house off.</p>',pic:housePic(3)}],
+ try:{q:'<p>The fan is running when somebody switches the bulb off. What happens to the fan?</p>',o:['It keeps running at the same speed','It stops','It runs faster','It runs slower'],pic:housePic(1),why:'Its own branch still has the full 220 V across it, so nothing changes for the fan.'},
+ ans:0,check(v){return +v===0}};
+function fusePic(k){
+  const hot=k>=2,blown=k>=3;const W='stroke="#22264a" stroke-width="4" fill="none"';
+  let s=`<svg viewBox="0 0 440 260" width="420"><path d="M30 70 H140 M240 70 H410 V200 H30 V70" ${W}/>
+  <rect x="140" y="50" width="100" height="40" rx="14" fill="#e9f6ff" stroke="#22264a" stroke-width="3"/>`;
+  s+=blown?`<path d="M146 70 H178 M202 70 H234" stroke="#8a8fa8" stroke-width="3"/><circle cx="182" cy="74" r="4" fill="#8a8fa8"/><circle cx="198" cy="66" r="4" fill="#8a8fa8"/>`:`<path d="M146 70 H234" stroke="${hot?'#ff5d50':'#b7bcd6'}" stroke-width="${hot?5:3}"/>`;
+  if(hot&&!blown)s+=`<circle cx="190" cy="70" r="26" fill="#ff9a3c" opacity=".35"/>`;
+  s+=`<text x="190" y="40" text-anchor="middle" font-weight="900" font-size="15" fill="#22264a">fuse (in the live wire)</text>`;
+  [100,200,300].forEach((x,i)=>{const show=k>=1?3:1;if(i<show)s+=`<rect x="${x-32}" y="178" width="64" height="44" rx="12" fill="${blown?'#e6e6ee':['#fff6b0','#ff9a3c','#ff8fc2'][i]}" stroke="#22264a" stroke-width="3"/><text x="${x}" y="205" text-anchor="middle" font-size="13" font-weight="900" fill="#22264a">${['Bulb','Heater','Iron'][i]}</text>`});
+  s+=`<text x="330" y="130" text-anchor="middle" font-size="16" font-weight="900" fill="${k>=1?'#ff5d50':'#1fbf7a'}">${['current: 0.5 A','current: 14 A','wire heats: H = I²Rt','circuit broken'][k]}</text>`;
+  return s+'</svg>';
+}
+TUT.fuse={title:'How it works: how a fuse saves the wiring',
+ steps:[
+  {t:'<p>A fuse is a short piece of wire with a <b>low melting point</b>, placed <b>in series</b> on the live wire, so every bit of current must pass through it.</p>',pic:fusePic(0)},
+  {t:'<p>Switch on a heater and an iron together on one line. The total current shoots up well beyond what the line is meant to carry. This is <b>overloading</b>.</p>',pic:fusePic(1)},
+  {t:'<p>More current means much more heat: <span class="eq">H = I²Rt</span> Double the current and the heat goes up four times. The fuse wire gets hot fastest.</p>',pic:fusePic(2)},
+  {t:'<p>The fuse wire <b>melts</b>. The loop is broken, the current stops, and the house wiring and appliances are saved. Fix the cause, then fit a new fuse.</p>',pic:fusePic(3)}],
+ try:{q:'<p>NCERT: a 1 kW electric iron runs on 220 V, so it draws about 4.5 A. Which fuse would you fit on its line?</p>',o:['1 A','5 A','30 A'],pic:fusePic(0),why:'I = P/V = 1000/220 ≈ 4.5 A. A 5 A fuse carries that but melts if the current climbs much higher. 1 A would blow at once; 30 A would not protect.'},
+ ans:1,check(v){return +v===1}};
+function billPic(k){
+  const box=(x,txt,c)=>`<rect x="${x}" y="90" width="90" height="70" rx="14" fill="${c}" stroke="#22264a" stroke-width="3"/><text x="${x+45}" y="131" text-anchor="middle" font-size="15" font-weight="900" fill="#22264a">${txt}</text>`;
+  const vals=[['100 W','#fff6b0'],['0.1 kW','#7fd3ff'],['× 5 h','#c6b6ff'],['× 30','#ffc53d'],['15 kWh','#1fbf7a']];
+  return `<svg viewBox="0 0 520 220" width="460">${vals.map((v,i)=>i<=k?box(8+i*102,v[0],v[1]):'').join('')}<text x="260" y="200" text-anchor="middle" font-size="15" font-weight="800" fill="#4b5078">one unit on the bill = 1 kWh</text></svg>`;
+}
+TUT.bill={title:'How it works: reading the electricity bill',
+ steps:[
+  {t:'<p>Start with the power printed on the appliance, for example a <b>100 W</b> bulb.</p>',pic:billPic(0)},
+  {t:'<p>Bills use kilowatts. Divide by 1000: <span class="eq">100 W = 0.1 kW</span></p>',pic:billPic(1)},
+  {t:'<p>Multiply by the hours it is on each day. 5 hours a day: <span class="eq">0.1 × 5 = 0.5 kWh</span> each day.</p>',pic:billPic(2)},
+  {t:'<p>Multiply by the days in the month: <span class="eq">0.5 × 30 = 15 kWh</span></p>',pic:billPic(3)},
+  {t:'<p>The bill counts <b>units</b>, and 1 unit = 1 kWh. So this bulb used 15 units. Multiply by the price per unit to get rupees.</p>',pic:billPic(4)}],
+ try:{q:'<p>A 60 W fan runs 10 hours a day for 30 days. How many units (kWh) does it use?</p>',u:'kWh',pic:billPic(0),why:'0.06 kW × 10 h × 30 = 18 kWh.'},
+ ans:18,check(v){return Math.abs(parseFloat(v)-0.06*10*30)<0.05}};
+
+/* ===================== scenes ===================== */
+const SC=[
+ {t:'Start',c:'#fff'},
+ {t:'Open the torch',sub:'Charge and current',c:'var(--yel)'},
+ {t:'Pumps and pipes',sub:'Potential difference',c:'var(--sky)'},
+ {t:'Kit symbols',sub:'Circuit diagrams',c:'var(--pink)'},
+ {t:'The snap board',sub:'Build circuits',c:'var(--grn)'},
+ {t:'Ohm’s lab',sub:'V = IR',c:'var(--org)'},
+ {t:'Wire test bench',sub:'Resistance and resistivity',c:'var(--pur)'},
+ {t:'Fairy lights',sub:'Series and parallel',c:'var(--red)'},
+ {t:'Hot wires',sub:'Heating effect',c:'var(--org)'},
+ {t:'Home at night',sub:'Power and the bill',c:'var(--blu)'}
+];
+let cur=0;
+function chips(){ $('#chips').innerHTML=SC.map((s,i)=>i?`<button class="chip ${i===cur?'on':''} ${store.seen[i]?'done':''}" onclick="go(${i})" title="${s.t}">${i}</button>`:'').join(''); }
+function updProg(){const n=Object.keys(store.done).filter(k=>!k.startsWith('tut')).length;$('#prog').textContent=`${n} of ${ALLQ.length} questions solved`}
+function go(i){cur=Math.max(0,Math.min(SC.length-1,i));store.last=cur;if(cur)store.seen[cur]=1;save();location.hash='s'+cur;render();window.scrollTo(0,0)}
+function navB(){return `<div class="card navb"><button class="btn" onclick="go(${cur-1})">${cur>1?'Back: '+SC[cur-1].t:'Back to start'}</button>${cur<SC.length-1?`<button class="btn y" onclick="go(${cur+1})">Next scene: ${SC[cur+1].t}</button>`:'<button class="btn g" onclick="go(0)">Finish the kit</button>'}</div>`}
+function head(i,title,lead,art){return `<div class="card"><div class="hero"><div><div class="tag"><i style="background:${SC[i].c}"></i>Scene ${i} · ${SC[i].sub}</div><h1>${title}</h1><p class="lead">${lead}</p></div><div>${art}</div></div></div>`}
+function photo(src,alt,title,body,credit){return `<div class="card"><div class="photo"><img src="img/${src}" alt="${alt}"><div><div class="sec"><div class="dot" style="background:var(--yel)">!</div><h3>Why does this happen? ${title}</h3></div>${body}<p class="credit">${credit}</p></div></div></div>`}
+function render(){chips();updProg();const m=$('#main');m.innerHTML=(SCN[cur]||SCN[0]).html();(SCN[cur].init||(()=>{}))(m);wireQs(m);wireTut(m)}
+
+/* ---------- scene 0: cover ---------- */
+const kitBox=`<svg viewBox="0 0 520 440" width="100%"><rect x="40" y="110" width="440" height="290" rx="30" fill="#3f7cff" stroke="#22264a" stroke-width="4"/>
+<rect x="40" y="70" width="440" height="70" rx="24" fill="#ff5d50" stroke="#22264a" stroke-width="4"/><rect x="200" y="90" width="120" height="30" rx="12" fill="#ffc53d" stroke="#22264a" stroke-width="3"/>
+<g transform="translate(80 170)"><rect width="360" height="190" rx="20" fill="#2fb67a" stroke="#22264a" stroke-width="4"/>
+<path d="M40 50 H320 V150 H40 Z" fill="none" stroke="#22264a" stroke-width="7"/><path d="M40 50 H320 V150 H40 Z" fill="none" stroke="#ff9a3c" stroke-width="3.5"/>
+<path class="flow" d="M40 50 H320 V150 H40 Z" fill="none" stroke="#fff" stroke-width="5"/>
+<g transform="translate(130 30)"><rect width="100" height="40" rx="10" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><rect width="30" height="40" rx="10" fill="#22264a"/></g>
+<g transform="translate(300 100)"><circle r="34" fill="#ffe46b" opacity=".6"/><circle r="22" fill="#fff6b0" stroke="#22264a" stroke-width="3"/></g>
+<g transform="translate(140 130)"><rect width="80" height="40" rx="10" fill="#ff8fc2" stroke="#22264a" stroke-width="3"/></g></g>
+<circle cx="90" cy="60" r="14" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><circle cx="440" cy="40" r="10" fill="#1fbf7a" stroke="#22264a" stroke-width="3"/><rect x="380" y="16" width="26" height="26" rx="6" fill="#8e6cff" stroke="#22264a" stroke-width="3" transform="rotate(14 393 29)"/></svg>`;
+const SCN=[];
+SCN[0]={html:()=>`<div class="card"><div class="cover"><div><div class="tag"><i style="background:var(--grn)"></i>Class 10 Physics · NCERT Chapter 11 (Electricity)</div>
+<h1>Electricity,<br>one snap at a time</h1><p class="lead">Open a torch, turn a water pipe into a wire, build circuits on a snap board, test wires, string up fairy lights and work out a home’s electricity bill. Nine scenes. Every NCERT idea, played with your hands.</p>
+<div style="display:flex;gap:12px;margin-top:18px"><button class="btn y" onclick="go(${store.last>0?store.last:1})">${store.last>0?'Continue: '+SC[store.last].t:'Open the kit'}</button>${store.last>0?'<button class="btn" onclick="go(1)">Start from scene 1</button>':''}</div></div><div>${kitBox}</div></div></div>
+<div class="card"><h2>What’s in the box</h2><div class="toc">${SC.slice(1).map((s,i)=>`<button class="${store.seen[i+1]?'done':''}" onclick="go(${i+1})"><span class="n" style="background:${s.c}">${i+1}</span>${s.t}<small>${s.sub}</small></button>`).join('')}</div>
+<p class="small" style="margin-top:16px">Formulas you will meet, exactly as in NCERT: <span class="eq">I = Q/t</span><span class="eq">V = W/Q</span><span class="eq">V = IR</span><span class="eq">R = ρl/A</span><span class="eq">H = I²Rt</span><span class="eq">P = VI</span> and the kWh. Progress is saved on this computer.</p></div>`};
+
+/* ---------- scene 1: torch ---------- */
+function torchSVG(open,on){
+  const dx=open?70:0;const W='stroke="#22264a" stroke-width="4" stroke-linejoin="round"';
+  return `<svg viewBox="0 0 600 300" width="100%">
+  <defs><radialGradient id="beam" cx="0" cy=".5" r="1"><stop offset="0" stop-color="#fff59a" stop-opacity=".9"/><stop offset="1" stop-color="#fff59a" stop-opacity="0"/></radialGradient></defs>
+  ${on&&!open?`<path d="M470 150 L600 60 V240 Z" fill="url(#beam)"/>`:''}
+  <g transform="translate(${-dx} 0)"><rect x="60" y="110" width="300" height="80" rx="24" fill="#3f7cff" ${W}/>
+  ${open?`<rect x="80" y="122" width="120" height="56" rx="10" fill="#ffc53d" ${W}/><rect x="80" y="122" width="32" height="56" rx="10" fill="#22264a"/><rect x="210" y="122" width="120" height="56" rx="10" fill="#ffc53d" ${W}/><rect x="210" y="122" width="32" height="56" rx="10" fill="#22264a"/><text x="160" y="157" text-anchor="middle" font-weight="900" fill="#22264a">1.5 V</text><text x="290" y="157" text-anchor="middle" font-weight="900" fill="#22264a">1.5 V</text><path d="M66 150 q4-12 8 0 q4 12 8 0" stroke="#22264a" stroke-width="3" fill="none"/>`:''}
+  <rect x="190" y="92" width="56" height="22" rx="8" fill="${on?'#1fbf7a':'#ff8fc2'}" ${W} style="cursor:pointer" class="tsw"/><text x="218" y="86" text-anchor="middle" font-size="13" font-weight="900" fill="#22264a">${on?'ON':'OFF'}</text></g>
+  <g transform="translate(${dx} 0)"><path d="M360 100 L440 76 V224 L360 200 Z" fill="#ff5d50" ${W}/><rect x="436" y="70" width="36" height="160" rx="12" fill="#e9f6ff" ${W}/>
+  ${open?`<circle cx="400" cy="150" r="22" fill="${on?'#fff6b0':'#fff'}" ${W}/><path d="M392 154 q4-10 8 0 q4-10 8 0" stroke="${on?'#ff7a00':'#7a7f9c'}" stroke-width="3" fill="none"/>`:''}</g>
+  ${open?`<path class="${on?'flow':''}" d="M${130-dx+0} 200 V250 H${400+dx} V174" stroke="${on?'#3f7cff':'#c8cbe0'}" stroke-width="${on?6:3}" fill="none"/><path d="M${130-dx} 250 H${400+dx}" stroke="#22264a" stroke-width="2" opacity=".25" fill="none"/>
+  <text x="300" y="275" text-anchor="middle" font-size="14" font-weight="800" fill="#4b5078">${on?'electrons drift round the loop: this flow of charge is the current':'switch OFF: the loop has a gap, nothing flows'}</text>
+  ${['cells: push the charge','switch: closes the gap','bulb: lights up when charge flows'].map((t,i)=>`<text x="${[90,230,470][i]}" y="${[95,60,95][i]}" font-size="13" font-weight="800" fill="#22264a">${t}</text>`).join('')}`:''}
+  </svg>`;
+}
+SCN[1]={html:()=>head(1,'Open the torch','Every torch is a tiny circuit. Click <b>Open it up</b>, then flick the switch to see what moves when the bulb glows.',
+ `<div class="stage" style="background:#ffeec2" id="torch"></div><div style="display:flex;gap:10px;margin-top:14px;justify-content:center"><button class="btn y" id="topen">Open it up</button><button class="btn" id="tsw">Flick the switch</button></div>`)+
+ `<div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--yel)">1</div><h2>What is current?</h2></div>
+ <p>Inside the copper wire there are electrons that are free to move. When the loop is closed, the cells push them along. The amount of charge that crosses any point each second is the <b>electric current</b>.</p>
+ <p><span class="eq">I = Q / t</span> Charge Q is in coulombs (C), time t in seconds, so current is in amperes (A). 1 C is the charge of about 6 × 10¹⁸ electrons.</p>
+ <div class="note">Current is drawn from + to − of the cell. Electrons actually drift the other way. Both pictures describe the same loop.</div></div>
+ <div><div class="sec"><div class="dot" style="background:var(--sky)">2</div><h2>The charge counter</h2></div><p>The torch draws <b>0.5 A</b>. Leave it on for a while and count the coulombs that pass the switch.</p>
+ <div style="display:flex;gap:8px;flex-wrap:wrap" id="tcount">${[10,60,600].map(t=>`<button class="btn sm" data-t="${t}">${t<60?t+' s':t/60+' min'}</button>`).join('')}</div>
+ <div class="lcd" style="margin-top:14px" id="tlcd">Q = 0 C</div><p class="small" id="tlcdn" style="margin-top:8px">Pick a time.</p></div></div></div>`+
+ photo('bulb.jpg','Clear glass bulb with a glowing filament','why the filament glows','<p>Charge has to squeeze through the thin coil inside the bulb. That coil has a high resistance, so it heats up until it glows white. You will see why in scene 8.</p>','Photo: “Light bulb Edison 2”, Wikimedia Commons, public domain.')+
+ qsBlock('s1','quick','Quick checks','var(--yel)')+qsBlock('s1','challenge','Kit challenge','#fff')+qsBlock('s1','board','Board practice','var(--blu)')+navB(),
+ init(){let open=false,on=false;const draw=()=>{$('#torch').innerHTML=torchSVG(open,on);const s=$('.tsw');if(s)s.onclick=()=>{on=!on;draw()}};draw();
+  $('#topen').onclick=()=>{open=!open;$('#topen').textContent=open?'Close it up':'Open it up';draw()};$('#tsw').onclick=()=>{on=!on;draw()};
+  $$('#tcount button').forEach(b=>b.onclick=()=>{$$('#tcount button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');const t=+b.dataset.t;
+   $('#tlcd').textContent=`Q = ${fmt(0.5*t)} C`;$('#tlcdn').innerHTML=`Q = I × t = 0.5 A × ${t} s = <b>${fmt(0.5*t)} C</b>`})}};
+
+/* ---------- scene 2: pipes ---------- */
+function pipeSVG(wire,pump){
+  const W='stroke="#22264a" stroke-width="5" fill="none" stroke-linejoin="round"';
+  const col=wire?'#ff9a3c':'#7fd3ff',flowc=wire?'#3f7cff':'#ffffff';
+  const sp=(1.6/Math.max(pump,1)).toFixed(2);
+  const lab=wire?['cell','wire','bulb (resistance)','voltmeter reads','electrons drift']:['pump','pipe','narrow pipe','pressure gauge','water flows'];
+  return `<svg viewBox="0 0 600 320" width="100%"><rect width="600" height="320" fill="${wire?'#fff4dd':'#e9f6ff'}"/>
+  <path d="M100 80 H500 V250 H100 Z" stroke="#22264a" stroke-width="${wire?12:30}" fill="none" stroke-linejoin="round"/>
+  <path d="M100 80 H500 V250 H100 Z" stroke="${col}" stroke-width="${wire?7:23}" fill="none" stroke-linejoin="round"/>
+  ${pump?`<path d="M100 80 H500 V250 H100 Z" class="flow" style="animation-duration:${sp}s" stroke="${flowc}" stroke-width="${wire?6:9}" fill="none"/>`:''}
+  <g transform="translate(100 165)">${wire?`<rect x="-40" y="-55" width="80" height="110" rx="14" fill="#ffc53d" stroke="#22264a" stroke-width="4"/><rect x="-40" y="-55" width="80" height="30" rx="12" fill="#22264a"/><text y="18" text-anchor="middle" font-weight="900" font-size="18" fill="#22264a">${(1.5*pump).toFixed(1)} V</text>`
+   :`<circle r="46" fill="#ff5d50" stroke="#22264a" stroke-width="4"/><g class="${pump?'spin':''}"><path d="M0 -32 L10 0 L0 32 L-10 0 Z" fill="#fff" stroke="#22264a" stroke-width="3"/></g><text y="68" text-anchor="middle" font-weight="900" font-size="14" fill="#22264a">pump × ${pump}</text>`}</g>
+  <g transform="translate(500 165)">${wire?`<circle r="30" fill="${pump?'#fff6b0':'#fff'}" stroke="#22264a" stroke-width="4"/>${pump?`<circle r="${30+pump*8}" fill="#ffe46b" opacity=".45"/>`:''}`:`<rect x="-26" y="-46" width="52" height="92" rx="12" fill="#c6b6ff" stroke="#22264a" stroke-width="4"/><path d="M-6 -40 V40 M6 -40 V40" stroke="#22264a" stroke-width="3"/>`}</g>
+  <g transform="translate(300 80)"><circle r="28" fill="#fff" stroke="#22264a" stroke-width="4"/><line x1="0" y1="0" x2="${22*Math.sin((-60+pump*30)*PI/180)}" y2="${-22*Math.cos((-60+pump*30)*PI/180)}" stroke="#ff5d50" stroke-width="4" stroke-linecap="round"/><text y="-36" text-anchor="middle" font-weight="900" font-size="14" fill="#22264a">${lab[3]} ${wire?(1.5*pump).toFixed(1)+' V':'push '+pump}</text></g>
+  <text x="100" y="40" font-weight="900" font-size="16" fill="#22264a">${lab[0]}</text><text x="300" y="300" text-anchor="middle" font-weight="900" font-size="16" fill="#22264a">${pump?lab[4]+(pump>1?' faster':''):'no push, no flow'}</text><text x="520" y="110" font-weight="900" font-size="16" fill="#22264a">${lab[2]}</text></svg>`;
+}
+SCN[2]={html:()=>head(2,'Pumps and pipes','Water does not move along a level pipe by itself. Something has to push. Add pumps, watch the flow, then turn the whole thing into a wire.',
+ `<div class="stage" id="pipe"></div><div style="display:flex;gap:10px;margin-top:14px;justify-content:center;flex-wrap:wrap"><button class="btn" id="pm">Remove a pump</button><button class="btn y" id="pp">Add a pump</button><button class="btn b" id="pw">Turn pipe into wire</button></div>`)+
+ `<div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--sky)">1</div><h2>The push is a difference</h2></div>
+ <p>A pump makes the pressure on one side higher than the other. A cell does the same job for charge: its chemical action makes one terminal’s electric potential higher than the other’s. That <b>potential difference</b> keeps charge moving round the loop.</p>
+ <p><span class="eq">V = W / Q</span> If 1 joule of work moves 1 coulomb from one point to the other, the potential difference is <b>1 volt</b>.</p></div>
+ <div><div class="sec"><div class="dot" style="background:var(--grn)">2</div><h2>Predict, then reveal</h2></div><p>The 12 V battery moves 2 C of charge across the bulb. Before you calculate, guess the work done.</p>
+ <div class="cards" id="pred">${['6 J','12 J','24 J','48 J'].map(x=>`<button class="btn sm" data-v="${x}">${x}</button>`).join('')}</div><div class="fb" id="predfb"></div>
+ <div class="note" style="margin-top:14px">The meter that measures potential difference is the <b>voltmeter</b>. It is always clipped <b>across</b> the two points being compared.</div></div></div></div>`+
+ qsBlock('s2','quick','Quick checks','var(--yel)')+qsBlock('s2','challenge','Kit challenge','#fff')+qsBlock('s2','board','Board practice','var(--blu)')+navB(),
+ init(){let wire=false,p=1;const d=()=>{$('#pipe').innerHTML=pipeSVG(wire,p);$('#pw').textContent=wire?'Turn wire back into pipe':'Turn pipe into wire'};d();
+  $('#pp').onclick=()=>{p=Math.min(3,p+1);d()};$('#pm').onclick=()=>{p=Math.max(0,p-1);d()};$('#pw').onclick=()=>{wire=!wire;d()};
+  $$('#pred button').forEach(b=>b.onclick=()=>{const ok=b.dataset.v==='24 J';const f=$('#predfb');f.className='fb '+(ok?'ok':'no');f.innerHTML=ok?'<b>Spot on.</b> W = VQ = 12 × 2 = 24 J. Each coulomb gets 12 J.':'<b>Close, but no.</b> Each coulomb gets 12 J (that is what 12 V means). Two coulombs get …?'})}};
+
+/* ---------- scene 3: symbols ---------- */
+const MATCH=[['cell','A cell'],['battery','A battery (two cells)'],['keyopen','Plug key, open'],['keyclosed','Plug key, closed'],['bulb','Bulb'],['resistor','Resistor'],['rheostat','Rheostat'],['ammeter','Ammeter'],['voltmeter','Voltmeter'],['wire','Wire joint']];
+SCN[3]={html:()=>head(3,'Kit symbols','Engineers do not draw torches and toy blocks. They draw neat little symbols. Drag each symbol onto the part it stands for. You can also tap a symbol, then tap a box.',
+ `<div class="stage" style="background:#ffe8f3;padding:20px"><svg viewBox="0 0 520 240" width="100%"><rect x="20" y="20" width="480" height="200" rx="18" fill="#fff" stroke="#22264a" stroke-width="3"/>
+ <path d="M80 60 H440 V180 H80 Z" fill="none" stroke="#22264a" stroke-width="3"/><g transform="translate(180 40)">${sym('battery').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
+ <rect x="170" y="45" width="100" height="30" fill="#fff"/><g transform="translate(180 40)">${sym('battery').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
+ <rect x="410" y="100" width="60" height="40" fill="#fff"/><g transform="translate(400 100) rotate(90 40 20) translate(0 0)">${sym('bulb').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
+ <rect x="210" y="165" width="80" height="30" fill="#fff"/><g transform="translate(210 160)">${sym('ammeter').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
+ <rect x="62" y="80" width="40" height="80" fill="#fff"/><g transform="translate(60 80) rotate(90 20 20) translate(0 -20)">${sym('keyclosed').replace(/<svg[^>]*>|<\/svg>/g,'')}</g>
+ <text x="260" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#4b5078">a torch, drawn the engineer’s way</text></svg></div>`)+
+ `<div class="card"><div class="sec"><div class="dot" style="background:var(--pink)">1</div><h2>Snap the symbols on</h2><span class="small" id="mscore" style="margin-left:auto"></span></div>
+ <div class="match" id="match">${MATCH.map(([k,n])=>`<div class="mt" data-k="${k}"><div>${n}</div><div class="drop" data-drop="${k}"></div></div>`).join('')}</div>
+ <div class="symtray" id="symtray"></div></div>`+
+ `<div class="card"><div class="grid2"><div><h3>How to read a circuit diagram</h3><p>Lines are wires. A long thin line and a short thick line make a cell: the long one is +. The ammeter (A) sits in the loop. The voltmeter (V) hangs across the part it is checking.</p></div>
+ <div class="note">Fun fact you can check in scene 4: the snap board has a button that turns your toy blocks into these symbols.</div></div></div>`+
+ qsBlock('s3','board','Board practice','var(--blu)')+navB(),
+ init(){const done=new Set();const tray=$('#symtray');const order=MATCH.map(m=>m[0]).sort((a,b)=>(a.length*7)%5-(b.length*7)%5||a.localeCompare(b));
+  const upd=()=>{$('#mscore').textContent=`${done.size} of ${MATCH.length} matched`;if(done.size===MATCH.length){$('#mscore').innerHTML='<b style="color:#1fbf7a">All matched. You can read circuit diagrams now.</b>';store.done['match']=1;save()}};
+  order.forEach(k=>{const s=document.createElement('div');s.className='sym';s.innerHTML=sym(k,80);tray.appendChild(s);
+   dragify(s,k,(d,p)=>{const box=d.closest('.mt');if(d.dataset.drop===p){d.innerHTML=sym(p,80);box.classList.add('ok');s.remove();done.add(p);upd()}else{box.classList.remove('bad');void box.offsetWidth;box.classList.add('bad')}})});upd()}};
+
+/* ---------- scene 4: snap board ---------- */
+const SLOTS={top:{x:330,y:70,a:0,b:1},right:{x:670,y:220,a:1,b:2,v:1},par:{x:540,y:220,a:1,b:2,v:1},bottom:{x:330,y:370,a:2,b:3},left:{x:90,y:220,a:3,b:0,v:1}};
+const VPADS={top:[330,140],right:[612,300],par:[482,300],bottom:[330,300],left:[150,300]};
+const B={slots:{top:null,right:null,par:null,bottom:null,left:null},vm:null,sym:false};
+function boardSolve(st){
+  const els=[],map={};
+  for(const [k,s] of Object.entries(SLOTS)){const it=st.slots[k];if(!it)continue;let e=null;
+    if(it.t==='cell')e={k:'V',n:s.a,p:s.b,E:1.5,r:0.1};
+    else if(it.t==='bulb')e={k:'R',a:s.a,b:s.b,R:3};
+    else if(it.t==='resistor')e={k:'R',a:s.a,b:s.b,R:5};
+    else if(it.t==='wire'||it.t==='ammeter')e={k:'R',a:s.a,b:s.b,R:1e-3};
+    else if(it.t==='switch'){if(it.on)e={k:'R',a:s.a,b:s.b,R:1e-3}}
+    else if(it.t==='voltmeter')e={k:'R',a:s.a,b:s.b,R:1e7};
+    if(e){map[k]=els.length;els.push(e)}}
+  const r=solve(4,els);const out={};
+  for(const k in SLOTS){const s=SLOTS[k];const it=st.slots[k];const I=map[k]!=null?Math.abs(r.I[map[k]]):0;const V=Math.abs(r.v[s.a]-r.v[s.b]);
+    out[k]={I,V,P:it&&it.t==='bulb'?I*I*3:0}}
+  out.vm=st.vm?out[st.vm].V:null;
+  out.short=Object.keys(SLOTS).some(k=>st.slots[k]&&st.slots[k].t==='cell'&&out[k].I>5);
+  return out;
+}
+const BTASK=[
+ ['Make a bulb glow',(st,o)=>Object.keys(SLOTS).some(k=>st.slots[k]?.t==='bulb'&&o[k].I>0.1)],
+ ['Add a switch and use it to turn the bulb on',(st,o)=>Object.keys(SLOTS).some(k=>st.slots[k]?.t==='switch'&&st.slots[k].on)&&Object.keys(SLOTS).some(k=>st.slots[k]?.t==='bulb'&&o[k].I>0.1)],
+ ['Put the ammeter in the loop with a glowing bulb',(st,o)=>Object.keys(SLOTS).some(k=>st.slots[k]?.t==='ammeter'&&o[k].I>0.05)&&Object.keys(SLOTS).some(k=>st.slots[k]?.t==='bulb'&&o[k].I>0.1)],
+ ['Clip the voltmeter across a glowing bulb (use a round V pad)',(st,o)=>st.vm&&st.slots[st.vm]?.t==='bulb'&&o[st.vm].I>0.1],
+ ['Make a bulb brighter than one cell can',(st,o)=>Object.keys(SLOTS).some(k=>st.slots[k]?.t==='bulb'&&o[k].P>1.2)],
+ ['Light two bulbs side by side, both at full brightness',(st,o)=>['right','par'].every(k=>st.slots[k]?.t==='bulb'&&o[k].P>0.55)]
+];
+function drawBoard(){
+  const o=boardSolve(B);const el=$('#board');if(!el)return o;
+  let h=`<svg class="track" width="760" height="440"><g stroke="#22264a" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M90 70 H670 V370 H90 Z"/><path d="M540 70 V370"/></g>
+  <g stroke="#ff9a3c" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M90 70 H670 V370 H90 Z"/><path d="M540 70 V370"/></g>
+  ${[[90,70],[540,70],[670,70],[670,370],[540,370],[90,370]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="#ffc53d" stroke="#22264a" stroke-width="3"/>`).join('')}</svg>`;
+  for(const [k,s] of Object.entries(SLOTS)){const it=B.slots[k];
+    let inner='drop a part';
+    if(it){const glow=it.t==='bulb'?Math.min(1.3,Math.sqrt(o[k].P/0.75)*0.8):0;
+      const pic=B.sym?`<div style="background:#fff;border:3px solid #22264a;border-radius:12px;padding:4px">${sym(it.t==='switch'?(it.on?'switchon':'switch'):it.t,86)}</div>`
+        :toy(it.t,{glow,on:it.on,val:it.t==='ammeter'?o[k].I:it.t==='voltmeter'?o[k].V:null});
+      inner=`<div class="piece" ${it.t==='switch'?'data-sw="'+k+'"':''} title="${it.t==='switch'?'click to flick':''}" style="${s.v?'transform:rotate(90deg)':''}">${pic}<span class="x" data-rm="${k}">×</span></div>`}
+    h+=`<div class="slot ${s.v?'v':''} ${it?'full':''}" style="left:${s.x}px;top:${s.y}px" data-drop="${k}">${inner}</div>`}
+  for(const [k,[x,y]] of Object.entries(VPADS)){const f=B.vm===k;h+=`<div class="vpad ${f?'full':''}" style="left:${x}px;top:${y}px" data-drop="v:${k}" title="voltmeter pad: measures across the ${k} part">${f?fmt(o.vm,2)+'V':'V'}</div>`}
+  el.innerHTML=h;
+  $$('[data-rm]',el).forEach(x=>x.onclick=e=>{e.stopPropagation();B.slots[x.dataset.rm]=null;drawBoard()});
+  $$('[data-sw]',el).forEach(x=>x.onclick=e=>{if(e.target.closest('.x')||picked)return;e.stopPropagation();const it=B.slots[x.dataset.sw];it.on=!it.on;drawBoard()});
+  $('#bwarn').style.display=o.short?'block':'none';
+  const read=Object.keys(SLOTS).filter(k=>B.slots[k]?.t==='ammeter').map(k=>`ammeter ${fmt(o[k].I,2)} A`);if(B.vm)read.push(`voltmeter ${fmt(o.vm,2)} V`);
+  Object.keys(SLOTS).filter(k=>B.slots[k]?.t==='voltmeter').forEach(k=>read.push(`voltmeter in the loop shows ${fmt(o[k].V,2)} V, but it blocks the current: clip it across a part instead`));
+  $('#bread').textContent=read.length?read.join(' · '):'Meter readings appear here.';
+  $('#btasks').innerHTML=BTASK.map(([t,f],i)=>{const ok=!!f(B,o);if(ok){store.done['bt'+i]=1}return `<div class="task ${ok||store.done['bt'+i]?'ok':''}"><b></b>${t}</div>`}).join('');save();
+  return o;
+}
+SCN[4]={html:()=>head(4,'The snap board','Drag parts from the tray onto the dashed spaces. Orange tracks are wires. A loop only works when every space on it is filled. Tap a switch to flick it; hover a part to remove it.',
+ `<div class="note">Kit rules: each cell is 1.5 V, each bulb is 3 Ω, each resistor is 5 Ω. An empty space is a gap. The <b>orange wire</b> block simply joins a gap.</div>`)+
+ `<div class="card"><div class="board" id="board"></div><div class="tray" id="tray">${['cell','bulb','switch','resistor','ammeter','voltmeter','wire'].map(t=>`<div class="titem" data-t="${t}">${toy(t,{})}<div>${t}</div></div>`).join('')}</div>
+ <div style="display:flex;gap:10px;justify-content:center;margin-top:10px"><button class="btn sm" id="bsym">Show as circuit diagram</button><button class="btn sm" id="bclr">Clear the board</button><button class="btn sm y" id="bdemo">Start me off</button></div>
+ <div class="warn" id="bwarn">Short circuit! The cell is joined by wire alone. A huge current flows and the cell gets hot. Add a bulb or a resistor.</div>
+ <p class="small" style="text-align:center;margin-top:10px" id="bread"></p></div>
+ <div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--grn)">✓</div><h2>Board missions</h2></div><div class="tasks" id="btasks"></div></div>
+ <div><h3>What the board teaches</h3><p>The <b>ammeter</b> goes <b>in</b> the loop because it counts the charge passing through it. Put it on either side of the bulb: same reading. One loop, one current.</p>
+ <p>The <b>voltmeter</b> goes on a round pad, <b>across</b> a part. Drop it into the loop instead and see what happens.</p>
+ <p>Two bulbs on the two upright tracks share the same two junctions: that is <b>parallel</b>, and each gets the full push of the cell.</p></div></div></div>`+
+ qsBlock('s4','board','Board practice','var(--blu)')+navB(),
+ init(){drawBoard();
+  $$('#tray .titem').forEach(el=>dragify(el,el.dataset.t,(d,t)=>{const k=d.dataset.drop;
+    if(k.startsWith('v:')){if(t==='voltmeter'){B.vm=k.slice(2);drawBoard()}return}
+    if(!(k in SLOTS))return;B.slots[k]={t,on:false};drawBoard()}));
+  $('#bsym').onclick=()=>{B.sym=!B.sym;$('#bsym').textContent=B.sym?'Show as toy blocks':'Show as circuit diagram';drawBoard()};
+  $('#bclr').onclick=()=>{for(const k in B.slots)B.slots[k]=null;B.vm=null;drawBoard()};
+  $('#bdemo').onclick=()=>{B.slots={top:{t:'wire'},right:{t:'bulb'},par:null,bottom:{t:'switch',on:false},left:{t:'cell'}};B.vm=null;drawBoard()};}};
+
+/* ---------- scene 5: Ohm ---------- */
+const OHM={n:1,R:5,rows:[],pred:null};
+SCN[5]={html:()=>head(5,'Ohm’s lab','Georg Ohm did this with home-made wires and a lot of patience. You have a 5 Ω nichrome coil, an ammeter, a voltmeter and a box of cells. Snap cells in, record, and look at the pattern.',
+ `<div class="stage" style="background:#fff1e0;padding:14px" id="ohmrig"></div>`)+
+ `<div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--org)">1</div><h2>Snap in cells</h2></div>
+ <p>Drag a cell into the holder (or tap one, then tap the holder). Then press <b>Record</b>.</p>
+ <div style="display:flex;gap:14px;align-items:center"><div class="titem" id="ocell">${toy('cell')}<div>cell</div></div><div class="clip" data-drop="holder" id="holder" style="flex:1;min-height:76px"></div></div>
+ <div style="display:flex;gap:10px;margin-top:12px"><button class="btn sm" id="orem">Take one out</button><button class="btn sm y" id="orec">Record reading</button><button class="btn sm" id="oclr">Clear table</button></div>
+ <div id="opred" style="margin-top:14px"></div></div>
+ <div><table class="t"><thead><tr><th>Cells</th><th>V (volt)</th><th>I (ampere)</th><th>V ÷ I</th></tr></thead><tbody id="otab"></tbody></table><div id="ograph" style="margin-top:12px"></div></div></div></div>
+ <div class="card"><div class="grid2"><div><h2>The pattern has a name</h2><p>Whatever you do, V ÷ I comes out the same: 5. Double the potential difference and the current doubles. This is <b>Ohm’s law</b>:</p>
+ <p><span class="eq">V ∝ I</span> so <span class="eq">V = IR</span></p><p>R is the <b>resistance</b>, measured in ohms (Ω). 1 Ω means 1 V drives 1 A through it. It only holds if the temperature stays the same.</p></div>
+ <div class="note">A big resistance is like a crowded corridor: the same push moves fewer people through. In a circuit, a rheostat lets you change the resistance and so the current, without touching the cells.</div></div></div>`+
+ qsBlock('s5','quick','Quick checks','var(--yel)')+qsBlock('s5','board','Board practice','var(--blu)')+navB(),
+ init(){
+  const draw=()=>{const V=1.5*OHM.n,I=V/OHM.R;
+   $('#holder').innerHTML=OHM.n?Array.from({length:OHM.n},()=>`<span style="display:inline-block;transform:scale(.7);margin:-8px -10px">${toy('cell')}</span>`).join(''):'drop cells here';
+   $('#ohmrig').innerHTML=`<svg viewBox="0 0 600 260" width="100%"><path d="M80 60 H520 V210 H80 Z" fill="none" stroke="#22264a" stroke-width="9"/><path d="M80 60 H520 V210 H80 Z" fill="none" stroke="#ff9a3c" stroke-width="5"/>
+   ${OHM.n?`<path class="flow" style="animation-duration:${(1.2/OHM.n).toFixed(2)}s" d="M80 60 H520 V210 H80 Z" fill="none" stroke="#fff" stroke-width="4"/>`:''}
+   <g transform="translate(160 40)">${Array.from({length:Math.max(1,OHM.n)},(_,i)=>`<g transform="translate(${i*58} 0)" opacity="${OHM.n?1:.3}"><rect width="56" height="40" rx="8" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><rect width="16" height="40" rx="8" fill="#22264a"/></g>`).join('')}</g>
+   <g transform="translate(300 210)"><rect x="-70" y="-22" width="140" height="44" rx="14" fill="#f3d9a8" stroke="#22264a" stroke-width="3"/><path d="M-60 0 q5-14 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" fill="none" stroke="${OHM.n>2?'#ff5d50':'#8b4a1c'}" stroke-width="3"/><text y="40" text-anchor="middle" font-weight="900" fill="#22264a">nichrome 5 Ω</text></g>
+   <g transform="translate(520 135)">${toy('ammeter',{val:I}).replace('<svg width="96" height="66"','<svg x="-48" y="-33" width="96" height="66"')}</g>
+   <path d="M230 210 V250 H370 V210" fill="none" stroke="#22264a" stroke-width="3" stroke-dasharray="5 4"/><g transform="translate(300 245)">${toy('voltmeter',{val:V}).replace('<svg width="96" height="66"','<svg x="-48" y="-50" width="96" height="66"')}</g></svg>`;
+   $('#otab').innerHTML=OHM.rows.length?OHM.rows.map(r=>`<tr><td>${r.n}</td><td>${fmt(r.V)}</td><td>${fmt(r.I)}</td><td><b>${fmt(r.V/r.I)}</b></td></tr>`).join(''):'<tr><td colspan="4" class="small">No readings yet</td></tr>';
+   const pts=OHM.rows.map(r=>[40+r.I*170,190-r.V*25]);
+   $('#ograph').innerHTML=`<svg viewBox="0 0 400 220" width="100%" style="background:#fff;border:2.5px solid #22264a;border-radius:14px"><path d="M40 190 H390 M40 190 V10" stroke="#22264a" stroke-width="2.5"/><text x="380" y="210" font-size="13" font-weight="800" fill="#22264a">I (A)</text><text x="46" y="20" font-size="13" font-weight="800" fill="#22264a">V (V)</text>
+   ${pts.length>1?`<path d="M40 190 L${40+1.2*170} ${190-6*25}" stroke="#3f7cff" stroke-width="2" stroke-dasharray="6 5"/>`:''}${pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7" fill="#ff5d50" stroke="#22264a" stroke-width="2.5"/>`).join('')}</svg>`;
+   const recN=new Set(OHM.rows.map(r=>r.n));
+   if(recN.size>=2&&OHM.pred==null){$('#opred').innerHTML=`<div class="note"><b>Predict first:</b> with 4 cells (6 V), what will the ammeter read?<div class="cards" style="margin-top:8px">${['0.6 A','1.2 A','2.4 A','6 A'].map(x=>`<button class="btn sm" data-p="${x}">${x}</button>`).join('')}</div></div>`;
+     $$('#opred button').forEach(b=>b.onclick=()=>{OHM.pred=b.dataset.p;draw()})}
+   else if(OHM.pred!=null)$('#opred').innerHTML=`<div class="fb ${OHM.pred==='1.2 A'?'ok':'no'}" style="display:block">You said ${OHM.pred}. ${OHM.pred==='1.2 A'?'<b>Right.</b>':'<b>Check it:</b>'} I = V/R = 6/5 = 1.2 A. Snap in 4 cells and record to see it.</div>`;
+  };
+  draw();
+  dragify($('#ocell'),'cell',(d)=>{if(d.dataset.drop==='holder'&&OHM.n<4){OHM.n++;draw()}});
+  $('#orem').onclick=()=>{OHM.n=Math.max(0,OHM.n-1);draw()};
+  $('#orec').onclick=()=>{if(!OHM.n)return;OHM.rows=OHM.rows.filter(r=>r.n!==OHM.n);OHM.rows.push({n:OHM.n,V:1.5*OHM.n,I:1.5*OHM.n/OHM.R});OHM.rows.sort((a,b)=>a.n-b.n);draw()};
+  $('#oclr').onclick=()=>{OHM.rows=[];OHM.pred=null;draw()};}};
+
+/* ---------- scene 6: wire bench ---------- */
+const RHO={copper:1.62e-8,aluminium:2.63e-8,tungsten:5.2e-8,nichrome:100e-8};
+const WB={mat:'copper',len:1,dia:0.4,log:[]};
+const wireR=(m,l,d)=>RHO[m]*l/(PI*Math.pow(d*1e-3/2,2));
+SCN[6]={html:()=>head(6,'Wire test bench','Same cell, same bulb, different wires. Drag a card into each clip: what the wire is made of, how long it is, how thick it is. Watch the bulb and the ohm meter.',
+ `<div class="stage" id="wbrig" style="background:#efe9ff"></div>`)+
+ `<div class="card"><div class="grid3">
+ <div><h3>Material</h3><div class="cards">${Object.keys(RHO).map(m=>`<div class="mcard" data-c="mat:${m}" style="background:${{copper:'#ffcc9e',aluminium:'#e3e7f2',tungsten:'#cfd3e6',nichrome:'#ffb0a8'}[m]}">${m}</div>`).join('')}</div><div class="clip" data-drop="mat" style="margin-top:10px" id="cmat"></div></div>
+ <div><h3>Length</h3><div class="cards">${[0.5,1,2].map(l=>`<div class="mcard" data-c="len:${l}">${l} m</div>`).join('')}</div><div class="clip" data-drop="len" style="margin-top:10px" id="clen"></div></div>
+ <div><h3>Thickness</h3><div class="cards">${[[0.2,'thin (0.2 mm)'],[0.4,'thick (0.4 mm)']].map(([d,n])=>`<div class="mcard" data-c="dia:${d}">${n}</div>`).join('')}</div><div class="clip" data-drop="dia" style="margin-top:10px" id="cdia"></div></div></div>
+ <div class="grid2" style="margin-top:22px"><div><h3>Test log</h3><table class="t"><thead><tr><th>Wire</th><th>R (Ω)</th><th>Bulb current (A)</th></tr></thead><tbody id="wlog"></tbody></table></div>
+ <div><h3>Bench missions</h3><div class="tasks" id="wtasks"></div></div></div></div>
+ <div class="card"><div class="grid2"><div><h2>What the bench shows</h2><p>Double the length and the resistance doubles: R goes up with l. Make the wire twice as thick (diameter) and its area becomes four times bigger, so resistance drops to a quarter: R goes down as A goes up. Put together:</p>
+ <p><span class="eq">R = ρ l / A</span></p><p>ρ (rho) is the <b>resistivity</b>. It belongs to the material, not the shape. Its unit is Ω m.</p></div>
+ <div><table class="t"><thead><tr><th>Material</th><th>ρ at 20 °C (Ω m)</th><th>Used for</th></tr></thead><tbody>
+ <tr><td>Copper</td><td>1.62 × 10⁻⁸</td><td>house wiring</td></tr><tr><td>Aluminium</td><td>2.63 × 10⁻⁸</td><td>power lines</td></tr><tr><td>Tungsten</td><td>5.2 × 10⁻⁸</td><td>bulb filaments</td></tr><tr><td>Nichrome (alloy)</td><td>100 × 10⁻⁸</td><td>heater coils</td></tr></tbody></table><p class="small" style="margin-top:6px">Values from the NCERT table. Metals: low ρ, good conductors. Alloys: high ρ. Glass, rubber: huge ρ, insulators.</p></div></div></div>`+
+ qsBlock('s6','quick','Quick checks','var(--yel)')+qsBlock('s6','board','Board practice','var(--blu)')+navB(),
+ init(){
+  const tasks=[['Find the wire that keeps the bulb dimmest',()=>WB.log.some(r=>r.m==='nichrome'&&r.l===2&&r.d===0.2)],
+   ['Make a wire with 4 times the resistance of copper, 1 m, thick, without changing the material',()=>WB.log.some(r=>r.m==='copper'&&Math.abs(r.R/wireR('copper',1,0.4)-4)<0.01)],
+   ['Test the same shape in all four materials',()=>{const g={};WB.log.forEach(r=>{(g[r.l+'_'+r.d]=g[r.l+'_'+r.d]||new Set()).add(r.m)});return Object.values(g).some(s=>s.size===4)}]];
+  const draw=()=>{const Rw=wireR(WB.mat,WB.len,WB.dia);const I=3/(3+Rw);const g=Math.min(1.3,Math.sqrt(I*I*3/3)*1.1);
+   const key=`${WB.mat}|${WB.len}|${WB.dia}`;if(!WB.log.find(r=>r.key===key))WB.log.push({key,m:WB.mat,l:WB.len,d:WB.dia,R:Rw,I});
+   $('#cmat').textContent=WB.mat;$('#clen').textContent=WB.len+' m';$('#cdia').textContent=WB.dia===0.2?'thin (0.2 mm)':'thick (0.4 mm)';
+   const col={copper:'#e07a2e',aluminium:'#9aa3bd',tungsten:'#6b7190',nichrome:'#d64b3c'}[WB.mat];const wl=100+WB.len*110;
+   $('#wbrig').innerHTML=`<svg viewBox="0 0 600 280" width="100%"><path d="M60 200 V250 H540 V200" fill="none" stroke="#22264a" stroke-width="6"/>
+   <rect x="20" y="150" width="80" height="50" rx="10" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><text x="60" y="181" text-anchor="middle" font-weight="900" fill="#22264a">3 V</text>
+   <path d="M100 175 H${300-wl/2}" stroke="#22264a" stroke-width="5"/><rect x="${300-wl/2-14}" y="160" width="18" height="30" rx="5" fill="#ff5d50" stroke="#22264a" stroke-width="3"/><rect x="${300+wl/2-4}" y="160" width="18" height="30" rx="5" fill="#ff5d50" stroke="#22264a" stroke-width="3"/>
+   <path d="M${300-wl/2} 175 H${300+wl/2}" stroke="#22264a" stroke-width="${WB.dia===0.2?6:12}"/><path d="M${300-wl/2} 175 H${300+wl/2}" stroke="${col}" stroke-width="${WB.dia===0.2?3:8}"/>
+   <path d="M${300+wl/2} 175 H500" stroke="#22264a" stroke-width="5"/><g transform="translate(540 150)"><circle r="${34+g*14}" fill="#ffe46b" opacity="${Math.min(.7,g*.55)}"/><circle r="26" fill="${g>.1?'#fff6b0':'#fff'}" stroke="#22264a" stroke-width="3"/><rect x="-10" y="24" width="20" height="26" fill="#b7bcd6" stroke="#22264a" stroke-width="3"/></g>
+   <g transform="translate(300 70)"><rect x="-120" y="-50" width="240" height="90" rx="18" fill="#fff" stroke="#22264a" stroke-width="3"/><text y="-18" text-anchor="middle" font-size="15" font-weight="800" fill="#4b5078">${WB.mat}, ${WB.len} m, ${WB.dia} mm wide</text><text y="20" text-anchor="middle" font-size="30" font-weight="900" fill="#22264a">R = ${Rw<1?fmt(Rw,3):fmt(Rw,1)} Ω</text></g>
+   <text x="540" y="268" text-anchor="middle" font-size="14" font-weight="800" fill="#22264a">${fmt(I,2)} A</text></svg>`;
+   $('#wlog').innerHTML=WB.log.slice(-6).reverse().map(r=>`<tr><td>${r.m}, ${r.l} m, ${r.d===0.2?'thin':'thick'}</td><td>${r.R<1?fmt(r.R,3):fmt(r.R,1)}</td><td>${fmt(r.I,2)}</td></tr>`).join('');
+   $('#wtasks').innerHTML=tasks.map(([t,f],i)=>{const ok=f();if(ok)store.done['wt'+i]=1;return `<div class="task ${ok||store.done['wt'+i]?'ok':''}"><b></b>${t}</div>`}).join('');save();};
+  draw();
+  $$('.mcard').forEach(c=>{const [k,v]=c.dataset.c.split(':');dragify(c,{k,v},(d,p)=>{if(d.dataset.drop!==p.k)return;WB[p.k]=p.k==='mat'?p.v:+p.v;draw()})});}};
+
+/* ---------- scene 7: fairy lights ---------- */
+const FL={mode:'series',blown:[],pred:null};
+function fairy(){
+  const n=6,els=[],bR=10;let nodes;
+  if(FL.mode==='series'){nodes=n+1;for(let i=0;i<n;i++)if(!FL.blown.includes(i))els.push({k:'R',a:i,b:i+1,R:bR,i});els.push({k:'V',p:n,n:0,E:12,r:1e-4});}
+  else{nodes=2;for(let i=0;i<n;i++)if(!FL.blown.includes(i))els.push({k:'R',a:1,b:0,R:bR*6,i});els.push({k:'V',p:1,n:0,E:12,r:1e-4});}
+  // in series mode a blown bulb is simply missing: gap
+  const r=solve(nodes,els);const P=Array(n).fill(0);els.forEach((e,j)=>{if(e.k==='R')P[e.i]=r.I[j]*r.I[j]*e.R});
+  const Itot=Math.abs(r.I[els.length-1]);return {P,Itot};
+}
+function fairySVG(){
+  const {P,Itot}=fairy();const n=6;const ref=FL.mode==='series'?(2*2/10):(144/60);
+  let s=`<svg viewBox="0 0 640 300" width="100%"><rect width="640" height="300" fill="#1d2244"/>${Array.from({length:30},(_,i)=>`<circle cx="${(i*97)%640}" cy="${(i*53)%120+10}" r="1.5" fill="#fff" opacity=".6"/>`).join('')}
+  <rect x="20" y="200" width="70" height="60" rx="12" fill="#ffc53d" stroke="#22264a" stroke-width="3"/><text x="55" y="236" text-anchor="middle" font-weight="900" fill="#22264a">12 V</text>`;
+  if(FL.mode==='series') s+=`<path d="M90 215 C140 120 180 120 230 150 S330 170 380 150 S480 120 560 150 L600 150 V245 H90" fill="none" stroke="#3a3f66" stroke-width="5"/>`;
+  else s+=`<path d="M90 215 H610 M90 245 H610" fill="none" stroke="#3a3f66" stroke-width="5"/>`;
+  for(let i=0;i<n;i++){const x=150+i*80,y=FL.mode==='series'?150-((i%2)?-6:12):150;const b=FL.blown.includes(i);const gl=b?0:Math.min(1,Math.sqrt(P[i]/2.4));const hue=['#ff5d50','#ffc53d','#1fbf7a','#7fd3ff','#ff8fc2','#c6b6ff'][i];
+    if(FL.mode==='parallel')s+=`<path d="M${x} 215 V${y+22} M${x} 245 V230" stroke="#3a3f66" stroke-width="4"/>`;
+    s+=`<g class="fb-b" data-i="${i}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${26+gl*20}" fill="${hue}" opacity="${gl*.45}"/><path d="M${x-14} ${y+2} Q${x} ${y-40} ${x+14} ${y+2} Q${x+14} ${y+20} ${x} ${y+22} Q${x-14} ${y+20} ${x-14} ${y+2} Z" fill="${b?'#555b7a':gl>0.05?hue:'#3a3f66'}" stroke="#22264a" stroke-width="3"/>${b?`<path d="M${x-8} ${y-8} l16 16 m0 -16 l-16 16" stroke="#fff" stroke-width="3"/>`:''}<rect x="${x-8}" y="${y+20}" width="16" height="10" rx="3" fill="#b7bcd6" stroke="#22264a" stroke-width="2"/></g>`;}
+  s+=`<text x="620" y="30" text-anchor="end" font-weight="800" font-size="15" fill="#fff">${FL.mode} string · battery current ${fmt(Itot,2)} A</text></svg>`;
+  return s;
+}
+SCN[7]={html:()=>head(7,'Fairy lights','Six bulbs, two ways to string them. Click any bulb to make it fail. But first, make a prediction.',
+ `<div class="note"><b>Predict:</b> in a <b>series</b> string, one bulb fails. What happens to the other five?<div class="cards" style="margin-top:8px" id="fpred">${['They all go out','They stay lit, a bit brighter','Nothing changes'].map((x,i)=>`<button class="btn sm" data-i="${i}">${x}</button>`).join('')}</div><div class="fb" id="fpredfb"></div></div>`)+
+ `<div class="card"><div class="stage" id="fstage"></div><div style="display:flex;gap:10px;justify-content:center;margin-top:14px"><button class="btn sm" data-m="series">Series string</button><button class="btn sm" data-m="parallel">Parallel string</button><button class="btn sm y" id="ffix">Fix all bulbs</button></div>
+ <p class="small" style="text-align:center;margin-top:8px" id="fnote"></p></div>
+ <div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--red)">S</div><h2>Series: one path</h2></div><p>Bulbs one after another. The same current flows through each, and the 12 V is shared out. Resistances add:</p><p><span class="eq">R = R₁ + R₂ + R₃ + …</span></p><p>Break one, and the only path is broken. All go dark.</p></div>
+ <div><div class="sec"><div class="dot" style="background:var(--grn)">P</div><h2>Parallel: many paths</h2></div><p>Each bulb sits between the same two wires, so each gets the full 12 V. Currents add up. The combined resistance is less than the smallest one:</p><p><span class="eq">1/R = 1/R₁ + 1/R₂ + 1/R₃ + …</span></p><p>Break one, the others carry on.</p></div></div></div>`+
+ photo('lights.jpg','Houses covered in coloured string lights at night','why the street does not go dark','<p>Big displays like this are wired in many parallel branches. If they were one long series string, one failed bulb would switch off a whole house front, and finding it would take all night.</p>','Photo: “Dyker Lights”, Wikimedia Commons, CC BY-SA 4.0.')+
+ tutHTML('eq')+tutHTML('par')+
+ qsBlock('s7','quick','Quick checks','var(--yel)')+qsBlock('s7','board','Board practice','var(--blu)')+navB(),
+ init(){const d=()=>{$('#fstage').innerHTML=fairySVG();$$('[data-m]').forEach(b=>b.classList.toggle('sel',b.dataset.m===FL.mode));
+   $('#fnote').textContent=FL.blown.length?(FL.mode==='series'?'One gap in the only path: no current anywhere.':'The other branches still have their own path. Battery current drops a little.'):'Click a bulb to make it fail.';
+   $$('.fb-b').forEach(g=>g.onclick=()=>{const i=+g.dataset.i;FL.blown=FL.blown.includes(i)?FL.blown.filter(x=>x!==i):[...FL.blown,i];d()})};d();
+  $$('[data-m]').forEach(b=>b.onclick=()=>{FL.mode=b.dataset.m;d()});$('#ffix').onclick=()=>{FL.blown=[];d()};
+  $$('#fpred button').forEach(b=>b.onclick=()=>{const f=$('#fpredfb');const ok=b.dataset.i==='0';f.className='fb '+(ok?'ok':'no');f.innerHTML=(ok?'<b>Good thinking.</b> ':'<b>Let’s test it.</b> ')+'Now click a bulb in the series string below and see.';FL.mode='series';d()})}};
+
+/* ---------- scene 8: heating ---------- */
+const HT={fuse:5,on:{},blown:false};
+const HAP=[['Bulb',100,'#fff6b0'],['Fan',60,'#7fd3ff'],['Iron',1000,'#ff8fc2'],['Heater',2000,'#ff9a3c'],['Kettle',1500,'#c6b6ff']];
+SCN[8]={html:()=>head(8,'Hot wires','Whenever current flows through a resistance, some electrical energy turns into heat. Sometimes we want that (heater, iron, bulb). Sometimes we must guard against it (fuse).',
+ `<div class="stage" style="background:#fff1e0;padding:16px"><svg viewBox="0 0 520 220" width="100%"><rect x="30" y="40" width="460" height="140" rx="24" fill="#22264a"/>
+ ${Array.from({length:9},(_,i)=>`<path d="M${70+i*45} 70 q22 40 0 80" fill="none" stroke="#ff5d50" stroke-width="9" stroke-linecap="round"/><path d="M${70+i*45} 70 q22 40 0 80" fill="none" stroke="#ffb36b" stroke-width="3" stroke-linecap="round"/>`).join('')}
+ <text x="260" y="210" text-anchor="middle" font-weight="900" fill="#22264a">a nichrome heater coil glowing red</text></svg></div>`)+
+ `<div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--org)">1</div><h2>How much heat?</h2></div>
+ <p>A current I through a resistance R for a time t produces heat:</p><p><span class="eq">H = I²Rt</span> <b>Joule’s law of heating.</b></p>
+ <p>Three things to notice: heat grows with the <b>square</b> of current (double I, four times the heat), with the <b>resistance</b>, and with <b>time</b>.</p></div>
+ <div><h3>Where we use it</h3><div class="tasks"><div class="task"><b style="background:var(--yel)"></b>Bulb: tungsten filament gets so hot it glows</div><div class="task"><b style="background:var(--org)"></b>Heater, iron, toaster, kettle: nichrome coils</div><div class="task"><b style="background:var(--sky)"></b>Fuse: melts and breaks the circuit when current is too high</div></div></div></div></div>
+ <div class="card"><div class="sec"><div class="dot" style="background:var(--red)">2</div><h2>Overload test</h2><span class="small" style="margin-left:auto">220 V line</span></div>
+ <p>Choose a fuse, then switch appliances on. Can you keep the line running with the heater on?</p>
+ <div style="display:flex;gap:8px;margin-bottom:14px;align-items:center"><b>Fuse:</b>${[5,15].map(f=>`<button class="btn sm" data-f="${f}">${f} A</button>`).join('')}<button class="btn sm y" id="hreset" style="margin-left:auto">Fit a new fuse</button></div>
+ <div class="grid2"><div class="cards" id="happ"></div><div id="hfuse"></div></div></div>`+
+ photo('filament.jpg','Close-up of a bulb filament burning through','why a filament finally breaks','<p>A filament runs at around 2500 °C. Over hundreds of hours tungsten slowly evaporates from it, so one spot gets thinner. A thinner spot has more resistance, gets even hotter (H = I²Rt) and finally snaps. That is the moment your bulb “fuses”.</p>','Photo: “Glühwendel brennt durch”, Wikimedia Commons, Free Art License.')+
+ photo('fuse.jpg','Ceramic cartridge fuse rated 25 A','why the fuse is a sealed tube','<p>Inside this ceramic cartridge is a thin wire with a low melting point. If the current rises above the rating printed on it, the wire melts in a fraction of a second. The tube keeps the hot metal and any spark safely inside.</p>','Photo: “25A ECO cartridge fuse”, Wikimedia Commons, CC0.')+
+ tutHTML('fuse')+qsBlock('s8','quick','Quick checks','var(--yel)')+qsBlock('s8','board','Board practice','var(--blu)')+navB(),
+ init(){const d=()=>{const P=HAP.reduce((s,[n,p])=>s+(HT.on[n]?p:0),0);const I=P/220;if(I>HT.fuse)HT.blown=true;
+   $$('[data-f]').forEach(b=>b.classList.toggle('sel',+b.dataset.f===HT.fuse));
+   $('#happ').innerHTML=HAP.map(([n,p,c])=>`<button class="appl ${HT.on[n]?'on':''}" data-a="${n}" style="cursor:pointer;min-width:120px;background:${HT.on[n]&&!HT.blown?c:'#fff'}"><b>${n}</b><span class="small">${p} W · ${fmt(p/220,2)} A</span><span>${HT.on[n]?'on':'off'}</span></button>`).join('');
+   $('#hfuse').innerHTML=`<svg viewBox="0 0 360 170" width="100%"><rect x="20" y="40" width="320" height="80" rx="30" fill="#f4ede0" stroke="#22264a" stroke-width="4"/>
+   ${HT.blown?`<path d="M40 80 H150 M210 80 H320" stroke="#8a8fa8" stroke-width="4"/><circle cx="160" cy="86" r="6" fill="#8a8fa8"/><circle cx="198" cy="72" r="6" fill="#8a8fa8"/>`:`<path d="M40 80 H320" stroke="${I>HT.fuse*0.7?'#ff5d50':'#b7bcd6'}" stroke-width="${I>HT.fuse*0.7?6:4}"/>`}
+   <text x="180" y="25" text-anchor="middle" font-weight="900" fill="#22264a">${HT.fuse} A fuse</text><text x="180" y="155" text-anchor="middle" font-weight="900" font-size="17" fill="${HT.blown?'#ff5d50':'#22264a'}">${HT.blown?'Fuse blown! Line is dead.':`line current ${fmt(I,2)} A`}</text></svg>
+   <p class="small">${HT.blown?'Too many appliances on one line. Switch some off and fit a new fuse.':'Total current = total power ÷ 220 V.'}</p>`;
+   $$('[data-a]').forEach(b=>b.onclick=()=>{HT.on[b.dataset.a]=!HT.on[b.dataset.a];d()})};d();
+  $$('[data-f]').forEach(b=>b.onclick=()=>{HT.fuse=+b.dataset.f;HT.blown=false;d()});$('#hreset').onclick=()=>{HT.blown=false;d()}}};
+
+/* ---------- scene 9: home & bill ---------- */
+const HM={rate:6,list:[['LED bulbs (4)',40,6,'#fff6b0',1],['Ceiling fan',60,10,'#7fd3ff',1],['TV',100,3,'#c6b6ff',1],['Fridge',150,24,'#e3e7f2',1],['Geyser',2000,1,'#ff9a3c',0],['AC',1500,6,'#a8e6ff',0],['Iron',1000,0.5,'#ff8fc2',0]]};
+function homeCalc(){let kW=0,day=0;HM.list.forEach(([n,w,h,c,on])=>{if(on){kW+=w/1000;day+=w/1000*h}});return {kW,day,month:day*30,bill:day*30*HM.rate}}
+function houseSVG(){
+  const on=n=>HM.list.find(x=>x[0].startsWith(n))[4];const c=homeCalc();
+  const win=(x,y,lit,lab)=>`<rect x="${x}" y="${y}" width="110" height="68" rx="10" fill="${lit?'#ffe27a':'#2b3160'}" stroke="#22264a" stroke-width="4"/><text x="${x+55}" y="${y+40}" text-anchor="middle" font-size="13" font-weight="900" fill="${lit?'#22264a':'#8d93c4'}">${lab}</text>`;
+  return `<svg viewBox="0 0 600 340" width="100%"><rect width="600" height="340" fill="#1d2244"/><circle cx="520" cy="60" r="28" fill="#fff6d0"/><circle cx="508" cy="52" r="28" fill="#1d2244"/>
+  ${Array.from({length:24},(_,i)=>`<circle cx="${(i*131)%600}" cy="${(i*37)%110+8}" r="1.6" fill="#fff" opacity=".7"/>`).join('')}
+  <path d="M90 140 L260 50 L430 140 Z" fill="#ff5d50" stroke="#22264a" stroke-width="4"/><rect x="110" y="140" width="300" height="180" fill="#ffd9a8" stroke="#22264a" stroke-width="4"/>
+  ${win(130,156,on('LED'),'lights')}${win(270,156,on('AC')||on('Ceiling'),on('AC')?'AC cooling':'fan')}${win(130,236,on('TV'),'TV')}${win(270,236,on('Geyser')||on('Iron'),'geyser / iron')}
+  <g transform="translate(470 200)"><rect x="-50" y="-40" width="100" height="120" rx="14" fill="#e3e7f2" stroke="#22264a" stroke-width="4"/><rect x="-36" y="-26" width="72" height="26" rx="5" fill="#1d2a22"/><text y="-8" text-anchor="middle" font-family="monospace" font-size="14" fill="#9dffb4">${fmt(c.kW,2)} kW</text>
+  <circle cy="35" r="24" fill="#fff" stroke="#22264a" stroke-width="3"/><g class="${c.kW>0?'spin':''}" style="animation-duration:${(3/Math.max(c.kW,0.05)).toFixed(2)}s;transform-origin:0 35px"><path d="M0 35 L0 14" stroke="#ff5d50" stroke-width="4"/></g><text y="95" text-anchor="middle" font-size="12" font-weight="900" fill="#fff">meter</text></g></svg>`;
+}
+SCN[9]={html:()=>head(9,'Home at night','Every switch you flick turns the meter disc a little faster. Choose what is on, and for how many hours a day, then read the bill for a 30-day month.',
+ `<div class="stage" id="hstage"></div>`)+
+ `<div class="card"><div class="grid2"><div><div class="sec"><div class="dot" style="background:var(--blu)">1</div><h2>Plug in and set hours</h2></div><div style="display:grid;gap:10px" id="hlist"></div></div>
+ <div><div class="sec"><div class="dot" style="background:var(--grn)">₹</div><h2>The monthly bill</h2></div><div class="lcd" id="hlcd"></div>
+ <p style="margin-top:12px"><b>Price per unit (example):</b> ${[4,6,8].map(r=>`<button class="btn sm" data-r="${r}">₹${r}</button>`).join(' ')}</p><div id="hwork" class="note"></div>
+ <div class="task" id="htask" style="margin-top:14px"><b></b>Mission: keep the fridge, the fan and the AC (at least 3 h a day) all on, and bring the month under 250 units</div></div></div></div>
+ <div class="card"><div class="grid2"><div><h2>Power: how fast energy is used</h2><p>Power is the rate at which electrical energy is used:</p><p><span class="eq">P = VI</span> also <span class="eq">P = I²R = V²/R</span></p><p>Unit: watt (W). 1 W = 1 V × 1 A. A 1000 W heater uses energy ten times as fast as a 100 W bulb.</p></div>
+ <div><h2>The kilowatt-hour</h2><p>The joule is too small for a house. Bills use the <b>kilowatt-hour</b>: the energy used by a 1000 W appliance in one hour.</p><p><span class="eq">1 kWh = 3.6 × 10⁶ J</span> One kWh is one <b>unit</b> on your bill.</p></div></div></div>`+
+ photo('meter.jpg','An electricity meter on a wall in India','why the meter counts kWh, not watts','<p>Watts tell you how fast energy is being used at this moment. The bill needs the total energy over the month. So the meter keeps adding up power × time, and shows the running total in kWh (units).</p>','Photo: “Electricity meter in India”, Wikimedia Commons, CC BY-SA 4.0.')+
+ tutHTML('bill')+qsBlock('s9','quick','Quick checks','var(--yel)')+qsBlock('s9','board','Board practice','var(--blu)')+navB(),
+ init(){const H=[0.5,1,3,6,10,24];const d=()=>{const c=homeCalc();$('#hstage').innerHTML=houseSVG();
+   $('#hlist').innerHTML=HM.list.map(([n,w,h,col,on],i)=>`<div class="appl ${on?'on':''}" style="${on?'background:'+col:''}"><div style="display:flex;justify-content:space-between;align-items:center"><b>${n} · ${w} W</b><button class="btn sm ${on?'g':''}" data-o="${i}">${on?'on':'off'}</button></div><div class="hrs">${H.map(x=>`<button class="${x===h?'sel':''}" data-h="${i}:${x}">${x} h</button>`).join('')}<span class="small" style="margin-left:6px">${fmt(w/1000*h,2)} kWh a day</span></div></div>`).join('');
+   $('#hlcd').innerHTML=`${fmt(c.month,1)} units · ₹${fmt(c.bill,0)}`;
+   $('#hwork').innerHTML=`Units a day = Σ (kW × hours) = <b>${fmt(c.day,2)} kWh</b><br>Month = ${fmt(c.day,2)} × 30 = <b>${fmt(c.month,1)} kWh</b><br>Bill = ${fmt(c.month,1)} × ₹${HM.rate} = <b>₹${fmt(c.bill,0)}</b>`;
+   $$('[data-r]').forEach(b=>b.classList.toggle('sel',+b.dataset.r===HM.rate));
+   const ac=HM.list[5],ok=HM.list[3][4]&&HM.list[1][4]&&ac[4]&&ac[2]>=3&&c.month<250;if(ok)store.done['hm']=1;$('#htask').classList.toggle('ok',ok||!!store.done['hm']);save();
+   $$('[data-o]').forEach(b=>b.onclick=()=>{const it=HM.list[+b.dataset.o];it[4]=it[4]?0:1;d()});
+   $$('[data-h]').forEach(b=>b.onclick=()=>{const [i,x]=b.dataset.h.split(':');HM.list[+i][2]=+x;d()})};d();
+  $$('[data-r]').forEach(b=>b.onclick=()=>{HM.rate=+b.dataset.r;d()})}};
+
+/* spin style */
+document.head.insertAdjacentHTML('beforeend','<style>.spin{animation:sp 1.2s linear infinite;transform-box:fill-box;transform-origin:center}@keyframes sp{to{transform:rotate(360deg)}}</style>');
+
+/* ===================== self test ===================== */
+window.__selfTest=function(){
+  const fails=[];let total=0;const t=(name,ok)=>{total++;if(!ok)fails.push(name)};
+  ALLQ.forEach(q=>{t(q.id+' right',checkQ(q,q.t==='num'?String(q.a):q.a));t(q.id+' wrong',!checkQ(q,q.t==='num'?String(q.a*1.5+1):(q.a+1)%((q.t==='ar'?AR:q.o).length)))});
+  // independent recomputation of key numeric answers
+  const near=(a,b,e=1e-6)=>Math.abs(a-b)<e;
+  t('s1q1=300',near(Q.s1[0].a,300));t('s2q1=24',near(Q.s2[0].a,24));t('s5q4=8',near(Q.s5[3].a,8));t('s6q5≈1.84',Math.abs(Q.s6[4].a-1.84)<0.01);
+  t('s7q1=4',near(Q.s7[0].a,4));t('s7q5=31.25',near(Q.s7[4].a,31.25));t('s8q1=20',near(Q.s8[0].a,20));t('s8q2=4.8',near(Q.s8[1].a,4.8));t('s9q5=288',near(Q.s9[4].a,288));
+  // solver on known circuits
+  let r=solve(3,[{k:'V',p:1,n:0,E:12,r:1e-6},{k:'R',a:1,b:2,R:2},{k:'R',a:2,b:0,R:3},{k:'R',a:2,b:0,R:6}]);t('solver 2+(3||6) at 12V = 3A',Math.abs(r.I[0]-3)<1e-3);
+  r=solve(2,[{k:'V',p:1,n:0,E:12,r:1e-6},{k:'R',a:1,b:0,R:5},{k:'R',a:1,b:0,R:10},{k:'R',a:1,b:0,R:30}]);t('solver 5||10||30 at 12V = 4A',Math.abs(r.I[0]-4)<1e-3);
+  r=solve(4,[{k:'V',p:1,n:0,E:6,r:1e-6},{k:'R',a:1,b:2,R:1},{k:'R',a:2,b:3,R:2},{k:'R',a:3,b:0,R:3}]);t('solver 1+2+3 at 6V = 1A, V across 3Ω = 3V',Math.abs(r.I[0]-1)<1e-3&&Math.abs(r.v[3]-3)<1e-3);
+  // board
+  const st={slots:{top:{t:'wire'},right:{t:'bulb'},par:null,bottom:{t:'ammeter'},left:{t:'cell'}},vm:'right'};let o=boardSolve(st);
+  t('board one cell + bulb: I = 1.5/3.1',Math.abs(o.bottom.I-1.5/3.1)<1e-3);t('board voltmeter across bulb = 3I',Math.abs(o.vm-3*1.5/3.1)<1e-3);
+  st.slots.bottom={t:'switch',on:false};o=boardSolve(st);t('board open switch: no current',o.right.I<1e-6);
+  st.slots.par={t:'bulb'};st.slots.bottom={t:'wire'};o=boardSolve(st);t('board two parallel bulbs equal',Math.abs(o.right.I-o.par.I)<1e-6&&o.right.P>0.55);
+  // fairy
+  FL.mode='series';FL.blown=[2];t('fairy series one blown: all dark',fairy().P.every(p=>p<1e-9));FL.mode='parallel';t('fairy parallel one blown: others lit',fairy().P.filter(p=>p>1).length===5);FL.blown=[];FL.mode='series';
+  // wires
+  t('wire: double length doubles R',near(wireR('copper',2,0.4)/wireR('copper',1,0.4),2));t('wire: double diameter quarters R',near(wireR('copper',1,0.2)/wireR('copper',1,0.4),4));
+  // tutorials final step
+  t('tut eq final',TUT.eq.check('8')&&!TUT.eq.check('22'));t('tut par final',TUT.par.check(0)&&!TUT.par.check(1));t('tut fuse final',TUT.fuse.check(1)&&!TUT.fuse.check(2));t('tut bill final',TUT.bill.check('18')&&!TUT.bill.check('1.8'));
+  const pass=total-fails.length;return {pass,total,fails};
+};
+addEventListener('hashchange',()=>{const n=parseInt((location.hash.match(/s(\d+)/)||[])[1]);if(!isNaN(n)&&n!==cur){cur=n;render();scrollTo(0,0)}});
+cur=parseInt((location.hash.match(/s(\d+)/)||[])[1])||0;if(cur)store.seen[cur]=1;render();
+if(location.search.includes('selftest')){const r=window.__selfTest();$('#selftest').textContent='SELFTEST '+JSON.stringify(r);$('#selftest').style.display='block'}
+</script>
+</body>
+</html>
